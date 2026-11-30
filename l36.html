@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2255 L2">
+<meta name="theme-color" content="#0D0F10">
+<title>Math 2255 - Lecture 2 Board</title>
+<style>
+:root{
+  --bd:#0D0F10; --gr:#1B1F21;
+  --w:#F0EFE8; --y:#E3E34B; --c:#45CFC2; --m:#E85CD2; --o:#F09A42;
+  --dm:#7C8A8E; --wash-w:rgba(240,239,232,.07); --wash-o:rgba(240,154,66,.10);
+  --chrome:rgba(13,15,16,.86); --line:#23282A; --bfg:#9DACB1; --bbd:#2E3538;
+  --act:#1C2224; --sel:#8FA0A5; --kbd:#1E2426; --kbdb:#333B3E; --kbdf:#C3CFD2;
+  --solid:#12171A;
+  --fm:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --fu:system-ui,-apple-system,"PingFang SC",sans-serif;
+}
+body.light{--bd:#FBFAF7; --gr:#E7E4DC;
+  --w:#16181B; --y:#8F6A05; --c:#0E7A70; --m:#A0198A; --o:#B4530A;
+  --dm:#6E787E; --wash-w:rgba(20,24,28,.05); --wash-o:rgba(180,83,10,.09);
+  --chrome:rgba(251,250,247,.92); --line:#DBD6CB; --bfg:#4A5459; --bbd:#CAC4B9;
+  --act:#EDE9E1; --sel:#5A6469; --kbd:#EFEBE3; --kbdb:#D2CCC2; --kbdf:#39434A;
+  --solid:#F2F0EA;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bd);touch-action:none;
+  overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#app{position:relative;width:100%;height:100dvh;height:100svh;min-height:480px;overflow:hidden;background:var(--bd);
+  background-image:linear-gradient(var(--gr) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gr) 1px,transparent 1px);
+  background-size:32px 32px;color:var(--w);font-family:var(--fm)}
+#stage{position:absolute;inset:0;padding:3.0vh 4vw 60px;overflow:hidden}
+.pg{display:none;height:100%}
+.pg.on{display:block}
+[data-s]{opacity:0;transition:opacity .16s ease}
+[data-s].vis{opacity:1}
+[data-until].gone{display:none}
+.pg.rv .h{font-size:clamp(1.3rem,min(3.8vw,5.60vh),2.9rem)}
+.pg.rv .lb{font-size:clamp(1rem,min(2.5vw,3.68vh),1.9rem);margin:.62em 0 .12em}
+.pg.rv .l{font-size:clamp(1rem,min(2.5vw,3.68vh),1.95rem);line-height:1.6;margin:0 0 .1em 1.0em}
+.pg.rv .e{font-size:clamp(1.05rem,min(2.7vw,4.00vh),2.1rem);margin-left:1.0em}
+
+.h{font-size:clamp(1.2rem,min(3.4vw,5.00vh),2.6rem);color:var(--y);display:table;
+  border-bottom:.09em solid var(--y);padding-bottom:.08em;margin:0 0 .55em}
+.lb{font-size:clamp(.88rem,min(2.1vw,3.09vh),1.6rem);color:var(--y);display:table;
+  border-bottom:.07em solid var(--y);padding-bottom:.06em;margin:.65em 0 .32em}
+.l{font-size:clamp(.88rem,min(2.1vw,3.09vh),1.62rem);line-height:1.72;margin:0 0 .1em}
+.e{font-size:clamp(1rem,min(2.5vw,3.68vh),1.95rem);line-height:1.95;margin:.3em 0 .3em 1.1em}
+.e.t{margin-top:.16em;margin-bottom:.16em}
+.a{font-size:clamp(.8rem,min(1.8vw,2.65vh),1.4rem);color:var(--m);margin:.12em 0 .3em 2em}
+.i{margin-left:1.5em}
+.n{color:var(--m)} .g{color:var(--c)} .v{color:var(--o)}
+.d{color:var(--dm)}
+.bx{display:inline-block;border:.09em solid var(--o);color:var(--o);
+  background:var(--wash-o);border-radius:.16em;padding:.2em .6em}
+.bw{display:inline-block;border:.09em solid var(--w);color:var(--w);
+  background:var(--wash-w);border-radius:.16em;padding:.2em .6em}
+sup,sub{line-height:0;font-size:.68em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+  line-height:1.18;font-size:.86em;margin:0 .14em}
+.fr>span{padding:0 .28em;display:block}
+.fr>span:first-child{border-bottom:.06em solid currentColor;padding-bottom:.1em}
+.fr>span:last-child{padding-top:.12em}
+ol.st{margin:.25em 0 .25em 1.1em;padding-left:1.1em;font-size:clamp(.88rem,min(2.1vw,3.09vh),1.6rem);line-height:1.65}
+table{border-collapse:collapse;margin:.4em 0 .4em 1.1em;font-size:clamp(.85rem,min(2vw,2.94vh),1.5rem);line-height:2}
+td,th{padding:.16em 1.4em .16em 0;text-align:left;font-weight:400}
+th{color:var(--y);font-size:.82em}
+.cols{display:flex;gap:5vw;align-items:flex-start}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4vw;align-items:start;margin:.15em 0 0 .2em}
+.two>div>*:first-child{margin-top:0}
+.two .e{margin:.12em 0 .12em .2em;line-height:1.6}
+.two .l{margin:.1em 0 .1em .2em}
+.two .lb{margin:.5em 0 .14em}
+.two .a{margin:.1em 0 .2em 1em}
+.split{display:flex;gap:1.4vw;align-items:flex-start;margin:.2em 0 0 .4em}
+.split>.sl{flex:0 0 auto}
+.split>.sr{flex:1 1 auto;min-width:0;display:flex;justify-content:center;align-items:flex-start}
+.split .e{margin:.05em 0 .05em .2em;line-height:1.45}
+.split .sl .e{font-size:clamp(.85rem,min(2.1vw,3.02vh),1.65rem)}
+svg.df.sp{width:auto;height:51vh;max-width:100%;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:2vw;row-gap:0;margin:.2em 0 .2em 1.1em}
+.g2 .e{margin-left:0;line-height:1.62}
+svg.df{display:block;width:100%;max-width:min(76vw,104vh);height:auto;margin:.5vh 0 .5vh 1vw}
+svg.df.ax{width:auto;height:45vh;max-width:96%;margin:.3vh 0 .3vh 1.6vw}
+svg.df.fx{width:auto;height:46vh;max-width:97%;margin:.3vh 0 .3vh 1.2vw}
+.hw{min-height:1.2em}
+body.guides .hw{outline:1px dashed rgba(69,207,194,.32);border-radius:4px}
+
+#wet{position:absolute;inset:0;pointer-events:none;z-index:6;transform:translateZ(0)}
+#ink{position:absolute;inset:0;touch-action:none;z-index:5;
+  transform:translateZ(0)}
+#topnav{position:absolute;top:0;right:0;z-index:12;display:flex;gap:6px;align-items:center;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--solid);border-radius:0 0 0 10px;
+  font-family:var(--fu);font-size:13px;color:var(--bfg)}
+#topnav.hide{opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;right:0;bottom:0;z-index:9;display:flex;gap:.5vw;
+  align-items:center;padding:.7vh 1.2vw;padding-bottom:calc(.7vh + env(safe-area-inset-bottom));background:var(--solid);
+  border-top:1px solid var(--line);font-family:var(--fu);font-size:13px;color:var(--dm);
+  transition:opacity .3s}
+#bar.hide{opacity:0;pointer-events:none}
+#bar,#topnav{transition:opacity .25s}
+#edge{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:8}
+.pen{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex:none}
+.pen.sel{border-color:var(--sel);transform:scale(1.12)}
+.btn{padding:5px 11px;border:1px solid var(--bbd);border-radius:5px;background:transparent;
+  color:var(--bfg);font-family:var(--fu);font-size:12px;cursor:pointer}
+.btn:active{background:var(--act)}
+.sp{flex:1}
+.btn.nav{font-size:19px;padding:3px 20px;line-height:1.05;min-width:62px}
+#pos{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#clk{font-variant-numeric:tabular-nums;font-size:15px;color:var(--w)}
+#clk.over{color:var(--o)}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;
+  font-family:var(--fu);font-size:15px;line-height:2;color:var(--bfg);text-align:center;
+  background:var(--chrome);border:1px solid var(--bbd);border-radius:10px;padding:26px 34px}
+#hint.hide{display:none}
+#hint b{color:var(--w)}
+kbd{font-family:var(--fu);background:var(--kbd);border:1px solid var(--kbdb);border-radius:4px;
+  padding:1px 6px;color:var(--kbdf);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="app">
+<div id="topnav">
+  <button class="btn nav" id="prev2">&#9664;</button>
+  <span id="pos2">1 / 20</span>
+  <button class="btn nav" id="next2">&#9654;</button>
+</div>
+<div id="stage">
+
+<div class="pg on" data-n="1">
+  <p class="h" data-s="0">Monday, and two questions for today</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Monday: reading a recurrence</p>
+      <p class="e t" data-s="1">gap, free, forced</p>
+      <p class="e t" data-s="2"><i>a</i><sub>0</sub> = <i>y</i>(<i>x</i><sub>0</sub>),&nbsp; <i>a</i><sub>1</sub> = <i>y</i>&#8242;(<i>x</i><sub>0</sub>)</p>
+      <p class="e t" data-s="3">a factor like <i>n</i> &minus; 2 can stop a family</p>
+    </div>
+    <div>
+      <p class="lb" data-s="4">Today: two questions</p>
+      <p class="e t" data-s="4"><span class="g">1.</span> How far from <i>x</i><sub>0</sub> does the series converge?</p>
+      <p class="e t" data-s="5"><span class="g">2.</span> What if a coefficient is not a polynomial, like cos <i>x</i>?</p>
+      <p class="a" data-s="6">&#8627; first, why the tools from Monday are not enough.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="2">
+  <p class="h" data-s="0">Why we need two new tools</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Question 1: how far?</p>
+      <p class="e t" data-s="1">the ratio test needs a formula for <i>a</i><sub><i>n</i></sub></p>
+      <p class="l" data-s="2">Monday, Example 2: <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub> + <i>a</i><sub><i>n</i>&minus;1</sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>. There is no formula for <i>a</i><sub><i>n</i></sub>, so we cannot use the ratio test.</p>
+    </div>
+    <div>
+      <p class="lb" data-s="3">Question 2: other coefficients</p>
+      <p class="e t" data-s="3"><i>y</i>&#8243; + (cos <i>x</i>)<i>y</i> = 0</p>
+      <p class="e t" data-s="4">cos <i>x</i> = 1 &minus; <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> + <span class="fr"><span><i>x</i><sup>4</sup></span><span>24</span></span> &minus; &hellip;, times <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="l" data-s="5">Each coefficient of this product needs many terms, so the recurrence becomes long.</p>
+      <p class="a" data-s="6">&#8627; today: a theorem for question 1, and derivatives for question 2.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="3">
+  <p class="h" data-s="0">Ordinary points and singular points</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>P</i>(<i>x</i>)<i>y</i>&#8243; + <i>Q</i>(<i>x</i>)<i>y</i>&#8242; + <i>R</i>(<i>x</i>)<i>y</i> = 0</p>
+      <p class="e t" data-s="2">divide by <i>P</i>(<i>x</i>):&nbsp; <i>y</i>&#8243; + <i>p</i><i>y</i>&#8242; + <i>q</i><i>y</i> = 0,&nbsp; <i>p</i> = <span class="fr"><span><i>Q</i></span><span><i>P</i></span></span>, <i>q</i> = <span class="fr"><span><i>R</i></span><span><i>P</i></span></span></p>
+      <p class="l" data-s="3">A function is <span class="g">analytic</span> at <i>x</i><sub>0</sub> if it equals its Taylor series on an interval around <i>x</i><sub>0</sub>.</p>
+      <p class="e" data-s="4"><span class="bx"><i>x</i><sub>0</sub> is an <span class="g">ordinary point</span> if <i>p</i> and <i>q</i> are analytic at <i>x</i><sub>0</sub>. Otherwise it is a <span class="g">singular point</span>.</span></p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">When <i>P</i>, <i>Q</i>, <i>R</i> are polynomials</p>
+      <p class="e t" data-s="5">first cancel any common factors</p>
+      <p class="e" data-s="6"><span class="bx"><i>x</i><sub>0</sub> is ordinary exactly when <i>P</i>(<i>x</i><sub>0</sub>) &ne; 0</span></p>
+      <p class="l" data-s="7">Polynomials, <b>e</b><sup><i>x</i></sup>, sin <i>x</i>, cos <i>x</i> are analytic at every point. A quotient is analytic where its denominator is not 0.</p>
+      <p class="a" data-s="8">&#8627; call it out.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="4">
+  <p class="h" data-s="0">Call it out &mdash; ordinary or singular?</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; (<i>x</i><sup>2</sup> &minus; 4)<i>y</i>&#8243; + <i>x</i><i>y</i>&#8242; + <i>y</i> = 0: the singular points</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; (1 + <i>x</i><sup>2</sup>)<i>y</i>&#8243; + <i>y</i> = 0: any real singular point?</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <i>x</i><i>y</i>&#8243; + <i>y</i>&#8242; + <i>xy</i> = 0: is <i>x</i><sub>0</sub> = 0 ordinary?</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>y</i>&#8243; + (sin <i>x</i>)<i>y</i>&#8242; + <b>e</b><sup><i>x</i></sup><i>y</i> = 0: the singular points</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; (<i>x</i> &minus; 1)<i>y</i>&#8243; + (<i>x</i> &minus; 1)<i>y</i>&#8242; + <i>y</i> = 0: is <i>x</i><sub>0</sub> = 1 ordinary?</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; <i>x</i> = &plusmn;2</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; none: 1 + <i>x</i><sup>2</sup> = 0 only at <i>x</i> = &plusmn;<i>i</i></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <span class="n">singular</span>:&nbsp; <i>p</i> = <span class="fr"><span>1</span><span><i>x</i></span></span></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; none: every point is ordinary</p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <i>p</i> = 1 is fine, but <i>q</i> = <span class="fr"><span>1</span><span><i>x</i> &minus; 1</span></span>: <span class="n">singular</span></p>
+      <p class="a" data-s="7">&#8627; cancel first, then look at the denominator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="5">
+  <p class="h" data-s="0">Coefficients from derivatives</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">The Taylor series of the solution</p>
+      <p class="e t" data-s="1"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub>(<i>x</i> &minus; <i>x</i><sub>0</sub>)<sup><i>n</i></sup>,&nbsp; <i>a</i><sub><i>n</i></sub> = <span class="fr"><span><i>y</i><sup>(<i>n</i>)</sup>(<i>x</i><sub>0</sub>)</span><span><i>n</i>!</span></span></p>
+      <p class="e t" data-s="2"><i>a</i><sub>0</sub> = <i>y</i>(<i>x</i><sub>0</sub>),&nbsp; <i>a</i><sub>1</sub> = <i>y</i>&#8242;(<i>x</i><sub>0</sub>): given</p>
+      <p class="e t" data-s="3"><i>y</i>&#8243; = &minus;<i>p</i><i>y</i>&#8242; &minus; <i>q</i><i>y</i>: this gives <i>y</i>&#8243;(<i>x</i><sub>0</sub>)</p>
+      <p class="e t" data-s="4">differentiate the equation: <i>y</i>&#8244;(<i>x</i><sub>0</sub>), then <i>y</i><sup>(4)</sup>(<i>x</i><sub>0</sub>), &hellip;</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">Why this works</p>
+      <p class="l" data-s="5">At an ordinary point the solution is analytic (the theorem later today), so it equals its Taylor series.</p>
+      <p class="l" data-s="6">The equation gives <i>y</i>&#8243; from <i>y</i> and <i>y</i>&#8242;. Its derivative gives <i>y</i>&#8244; from <i>y</i>, <i>y</i>&#8242;, <i>y</i>&#8243;, and so on.</p>
+      <p class="l" data-s="7"><span class="d">No series multiplication and no shifting: only derivatives at one point.</span></p>
+      <p class="a" data-s="8">&#8627; Example 1.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="6">
+  <p class="h" data-s="0">Example 1 &mdash; <i>y</i>(0) = 0, <i>y</i>&#8242;(0) = 1</p>
+  <p class="e" data-s="1"><span class="bw"><i>y</i>&#8243; = &minus;(cos <i>x</i>)<i>y</i></span></p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="2"><i>y</i>&#8243;(0) = &minus;cos 0 &middot; <i>y</i>(0) = &minus;1 &middot; 0 = 0</p>
+      <p class="e t" data-s="3"><i>y</i>&#8244; = (sin <i>x</i>)<i>y</i> &minus; (cos <i>x</i>)<i>y</i>&#8242;&nbsp; <span class="d">product rule</span></p>
+      <p class="e t" data-s="4"><i>y</i>&#8244;(0) = 0 &minus; 1 &middot; 1 = &minus;1</p>
+      <p class="e t" data-s="5"><i>y</i><sup>(4)</sup> = (cos <i>x</i>)<i>y</i> + 2(sin <i>x</i>)<i>y</i>&#8242; &minus; (cos <i>x</i>)<i>y</i>&#8243;</p>
+      <p class="e t" data-s="6"><i>y</i><sup>(4)</sup>(0) = 0 + 0 &minus; 0 = 0</p>
+      <p class="e t" data-s="7"><i>y</i><sup>(5)</sup> = &minus;(sin <i>x</i>)<i>y</i> + 3(cos <i>x</i>)<i>y</i>&#8242; + 3(sin <i>x</i>)<i>y</i>&#8243; &minus; (cos <i>x</i>)<i>y</i>&#8244;</p>
+    </div>
+    <div>
+      <p class="e t" data-s="8"><i>y</i><sup>(5)</sup>(0) = 0 + 3 + 0 &minus; (&minus;1) = 4</p>
+      <p class="e t" data-s="9"><i>a</i><sub>3</sub> = <span class="fr"><span>&minus;1</span><span>3!</span></span> = &minus;<span class="fr"><span>1</span><span>6</span></span>,&nbsp; <i>a</i><sub>5</sub> = <span class="fr"><span>4</span><span>5!</span></span> = <span class="fr"><span>1</span><span>30</span></span></p>
+      <p class="e" data-s="10"><span class="bx"><i>y</i> = <i>x</i> &minus; <span class="fr"><span><i>x</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>30</span></span> + &hellip;</span></p>
+      <p class="l" data-s="11">Compare: with cos <i>x</i> replaced by 1, the solution is sin <i>x</i> = <i>x</i> &minus; <span class="fr"><span><i>x</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>120</span></span> &minus; &hellip;. The first two terms agree; the <i>x</i><sup>5</sup> term shows that cos <i>x</i> is not 1.</p>
+      <p class="a" data-s="12">&#8627; Example 2.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="7">
+  <p class="h" data-s="0">Example 2 &mdash; <i>y</i>(0) = 1, <i>y</i>&#8242;(0) = 0</p>
+  <p class="e" data-s="1"><span class="bw"><i>y</i>&#8243; = <b>e</b><sup><i>x</i></sup><i>y</i></span></p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="2"><i>y</i>&#8243;(0) = <b>e</b><sup>0</sup> &middot; 1 = 1</p>
+      <p class="e t" data-s="3"><i>y</i>&#8244; = <b>e</b><sup><i>x</i></sup><i>y</i> + <b>e</b><sup><i>x</i></sup><i>y</i>&#8242;</p>
+      <p class="e t" data-s="4"><i>y</i>&#8244;(0) = 1 + 0 = 1</p>
+      <p class="e t" data-s="5"><i>y</i><sup>(4)</sup> = <b>e</b><sup><i>x</i></sup><i>y</i> + 2<b>e</b><sup><i>x</i></sup><i>y</i>&#8242; + <b>e</b><sup><i>x</i></sup><i>y</i>&#8243;</p>
+      <p class="e t" data-s="6"><i>y</i><sup>(4)</sup>(0) = 1 + 0 + 1 = 2</p>
+    </div>
+    <div>
+      <p class="e t" data-s="7"><i>a</i><sub>2</sub> = <span class="fr"><span>1</span><span>2!</span></span>,&nbsp; <i>a</i><sub>3</sub> = <span class="fr"><span>1</span><span>3!</span></span>,&nbsp; <i>a</i><sub>4</sub> = <span class="fr"><span>2</span><span>4!</span></span> = <span class="fr"><span>1</span><span>12</span></span></p>
+      <p class="e" data-s="8"><span class="bx"><i>y</i> = 1 + <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> + <span class="fr"><span><i>x</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>x</i><sup>4</sup></span><span>12</span></span> + &hellip;</span></p>
+      <p class="l" data-s="9">In <i>y</i><sup>(4)</sup> the numbers 1, 2, 1 appear, as in (<i>a</i> + <i>b</i>)<sup>2</sup>: we used the product rule twice.</p>
+      <p class="l" data-s="10"><span class="d">Check: <i>y</i>&#8243; = 1 + <i>x</i> + <i>x</i><sup>2</sup> + &hellip;, and <b>e</b><sup><i>x</i></sup><i>y</i> = (1 + <i>x</i> + &hellip;)(1 + <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> + &hellip;) = 1 + <i>x</i> + <i>x</i><sup>2</sup> + &hellip;&nbsp; &#10003;</span></p>
+      <p class="a" data-s="11">&#8627; your turn, out loud.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="8">
+  <p class="h" data-s="0">Call it out &mdash; <i>y</i>&#8243; + <i>x</i><sup>2</sup><i>y</i> = 0, <i>y</i>(0) = 1, <i>y</i>&#8242;(0) = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>y</i>&#8243;(0)</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; <i>y</i>&#8244; = ?</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <i>y</i>&#8244;(0)</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>y</i><sup>(4)</sup>(0)</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; the first two nonzero terms</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; &minus;0 &middot; 1 = 0</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; &minus;2<i>xy</i> &minus; <i>x</i><sup>2</sup><i>y</i>&#8242;</p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; 0</p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <i>y</i><sup>(4)</sup> = &minus;2<i>y</i> &minus; 4<i>x</i><i>y</i>&#8242; &minus; <i>x</i><sup>2</sup><i>y</i>&#8243;:&nbsp; &minus;2</p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <i>y</i> = 1 &minus; <span class="fr"><span><i>x</i><sup>4</sup></span><span>12</span></span> + &hellip;&nbsp; <span class="d"><i>a</i><sub>4</sub> = &minus;2/4!</span></p>
+      <p class="a" data-s="7">&#8627; the recurrence gives the same numbers; use whichever is shorter.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="9">
+  <p class="h" data-s="0">The theorem</p>
+  <div class="two">
+    <div>
+      <p class="l" data-s="1">If <i>x</i><sub>0</sub> is an ordinary point of <i>y</i>&#8243; + <i>p</i><i>y</i>&#8242; + <i>q</i><i>y</i> = 0, then the general solution is</p>
+      <p class="e" data-s="2"><span class="bx"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub>(<i>x</i> &minus; <i>x</i><sub>0</sub>)<sup><i>n</i></sup> = <i>a</i><sub>0</sub><i>y</i><sub>1</sub> + <i>a</i><sub>1</sub><i>y</i><sub>2</sub></span></p>
+      <p class="l" data-s="3"><i>y</i><sub>1</sub> and <i>y</i><sub>2</sub> are series solutions with <i>y</i><sub>1</sub>(<i>x</i><sub>0</sub>) = 1, <i>y</i><sub>1</sub>&#8242;(<i>x</i><sub>0</sub>) = 0 and <i>y</i><sub>2</sub>(<i>x</i><sub>0</sub>) = 0, <i>y</i><sub>2</sub>&#8242;(<i>x</i><sub>0</sub>) = 1. They form a fundamental set.</p>
+    </div>
+    <div>
+      <p class="lb" data-s="4">How far?</p>
+      <p class="e" data-s="4"><span class="bx">radius of <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub> &ge; the smaller radius of the series of <i>p</i> and <i>q</i></span></p>
+      <p class="l" data-s="5">This is a lower bound: the series converges <span class="g">at least</span> that far. The true radius can be larger.</p>
+      <p class="l" data-s="6">For polynomials <i>P</i>, <i>Q</i>, <i>R</i> (common factors canceled): the radius of <i>Q</i>/<i>P</i> and <i>R</i>/<i>P</i> is the distance from <i>x</i><sub>0</sub> to the nearest zero of <i>P</i>.</p>
+      <p class="a" data-s="7">&#8627; why that zero may be complex.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="10">
+  <p class="h" data-s="0">Why complex zeros matter: 1/(1 + <i>x</i><sup>2</sup>)</p>
+  <div class="split">
+    <div class="sl" style="flex:0 0 45%">
+      <p class="e t" data-s="1"><span class="fr"><span>1</span><span>1 + <i>x</i><sup>2</sup></span></span> = 1 &minus; <i>x</i><sup>2</sup> + <i>x</i><sup>4</sup> &minus; <i>x</i><sup>6</sup> + &hellip;&nbsp; <span class="d">(solid)</span></p>
+      <p class="l" data-s="2">This is the geometric series 1 + <i>u</i> + <i>u</i><sup>2</sup> + &hellip; with <i>u</i> = &minus;<i>x</i><sup>2</sup>. It converges only when <i>x</i><sup>2</sup> &lt; 1.</p>
+      <p class="l" data-s="3">The function is smooth at every real <i>x</i>. The trouble is at <i>x</i> = &plusmn;<i>i</i>, where 1 + <i>x</i><sup>2</sup> = 0, at distance 1 from 0.</p>
+      <p class="e t" data-s="4"><span class="v">dashed</span>: the sum up to <i>x</i><sup>6</sup></p>
+      <p class="e t" data-s="5"><span class="n">dashed</span>: the sum up to <i>x</i><sup>10</sup></p>
+      <p class="l" data-s="6">Inside &minus;1 &lt; <i>x</i> &lt; 1 more terms bring the sum closer. Outside, they move it away.</p>
+      <p class="a" data-s="7">&#8627; so we measure the distance in the complex plane.</p>
+    </div>
+    <div class="sr"><svg class="df sp" viewBox="-58 -34 720 424" preserveAspectRatio="xMidYMid meet"><g data-s="1"><g stroke="var(--dm)" stroke-width="1.2"><line x1="0" y1="350" x2="644" y2="350"/><line x1="0" y1="350" x2="0" y2="-8"/><line x1="-7" y1="300" x2="0" y2="300"/><line x1="-7" y1="200" x2="0" y2="200"/><line x1="-7" y1="100" x2="0" y2="100"/><line x1="-7" y1="0" x2="0" y2="0"/><line x1="19.4" y1="350" x2="19.4" y2="357"/><line x1="116.3" y1="350" x2="116.3" y2="357"/><line x1="213.1" y1="350" x2="213.1" y2="357"/><line x1="310" y1="350" x2="310" y2="357"/><line x1="406.9" y1="350" x2="406.9" y2="357"/><line x1="503.8" y1="350" x2="503.8" y2="357"/><line x1="600.6" y1="350" x2="600.6" y2="357"/></g><g fill="var(--dm)" font-size="15" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="305" text-anchor="end">−1</text><text x="-12" y="205" text-anchor="end">0</text><text x="-12" y="105" text-anchor="end">1</text><text x="-12" y="5" text-anchor="end">2</text><text x="19.4" y="375" text-anchor="middle">−1.5</text><text x="116.3" y="375" text-anchor="middle">−1</text><text x="213.1" y="375" text-anchor="middle">−0.5</text><text x="310" y="375" text-anchor="middle">0</text><text x="406.9" y="375" text-anchor="middle">0.5</text><text x="503.8" y="375" text-anchor="middle">1</text><text x="600.6" y="375" text-anchor="middle">1.5</text></g><g fill="var(--dm)" font-size="17" font-style="italic" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="-14" text-anchor="end">y</text><text x="650" y="355">x</text></g></g><g data-s="1" stroke="var(--w)" stroke-width="2.1" stroke-linecap="round"></g><polyline data-s="1" fill="none" stroke="var(--c)" stroke-width="2.8" stroke-linejoin="round" points="0.0,171.9 2.1,171.6 4.1,171.4 6.2,171.1 8.3,170.8 10.3,170.5 12.4,170.2 14.5,169.9 16.5,169.6 18.6,169.3 20.7,169.0 22.7,168.7 24.8,168.4 26.9,168.1 28.9,167.8 31.0,167.5 33.1,167.1 35.1,166.8 37.2,166.5 39.3,166.1 41.3,165.8 43.4,165.4 45.5,165.1 47.5,164.7 49.6,164.4 51.7,164.0 53.7,163.6 55.8,163.3 57.9,162.9 59.9,162.5 62.0,162.1 64.1,161.7 66.1,161.3 68.2,160.9 70.3,160.5 72.3,160.1 74.4,159.7 76.5,159.2 78.5,158.8 80.6,158.4 82.7,157.9 84.7,157.5 86.8,157.0 88.9,156.6 90.9,156.1 93.0,155.6 95.1,155.2 97.1,154.7 99.2,154.2 101.3,153.7 103.3,153.2 105.4,152.7 107.5,152.2 109.5,151.7 111.6,151.2 113.7,150.7 115.7,150.1 117.8,149.6 119.9,149.1 121.9,148.5 124.0,148.0 126.1,147.4 128.1,146.8 130.2,146.3 132.3,145.7 134.3,145.1 136.4,144.5 138.5,143.9 140.5,143.3 142.6,142.7 144.7,142.1 146.7,141.5 148.8,140.9 150.9,140.3 152.9,139.7 155.0,139.0 157.1,138.4 159.1,137.7 161.2,137.1 163.3,136.4 165.3,135.8 167.4,135.1 169.5,134.5 171.5,133.8 173.6,133.1 175.7,132.5 177.7,131.8 179.8,131.1 181.9,130.4 183.9,129.7 186.0,129.1 188.1,128.4 190.1,127.7 192.2,127.0 194.3,126.3 196.3,125.6 198.4,124.9 200.5,124.2 202.5,123.5 204.6,122.8 206.7,122.1 208.7,121.5 210.8,120.8 212.9,120.1 214.9,119.4 217.0,118.7 219.1,118.1 221.1,117.4 223.2,116.7 225.3,116.1 227.3,115.4 229.4,114.8 231.5,114.1 233.5,113.5 235.6,112.9 237.7,112.2 239.7,111.6 241.8,111.0 243.9,110.4 245.9,109.9 248.0,109.3 250.1,108.7 252.1,108.2 254.2,107.7 256.3,107.1 258.3,106.6 260.4,106.2 262.5,105.7 264.5,105.2 266.6,104.8 268.7,104.4 270.7,103.9 272.8,103.6 274.9,103.2 276.9,102.8 279.0,102.5 281.1,102.2 283.1,101.9 285.2,101.6 287.3,101.4 289.3,101.1 291.4,100.9 293.5,100.7 295.5,100.6 297.6,100.4 299.7,100.3 301.7,100.2 303.8,100.1 305.9,100.0 307.9,100.0 310.0,100.0 312.1,100.0 314.1,100.0 316.2,100.1 318.3,100.2 320.3,100.3 322.4,100.4 324.5,100.6 326.5,100.7 328.6,100.9 330.7,101.1 332.7,101.4 334.8,101.6 336.9,101.9 338.9,102.2 341.0,102.5 343.1,102.8 345.1,103.2 347.2,103.6 349.3,103.9 351.3,104.4 353.4,104.8 355.5,105.2 357.5,105.7 359.6,106.2 361.7,106.6 363.7,107.1 365.8,107.7 367.9,108.2 369.9,108.7 372.0,109.3 374.1,109.9 376.1,110.4 378.2,111.0 380.3,111.6 382.3,112.2 384.4,112.9 386.5,113.5 388.5,114.1 390.6,114.8 392.7,115.4 394.7,116.1 396.8,116.7 398.9,117.4 400.9,118.1 403.0,118.7 405.1,119.4 407.1,120.1 409.2,120.8 411.3,121.5 413.3,122.1 415.4,122.8 417.5,123.5 419.5,124.2 421.6,124.9 423.7,125.6 425.7,126.3 427.8,127.0 429.9,127.7 431.9,128.4 434.0,129.1 436.1,129.7 438.1,130.4 440.2,131.1 442.3,131.8 444.3,132.5 446.4,133.1 448.5,133.8 450.5,134.5 452.6,135.1 454.7,135.8 456.7,136.4 458.8,137.1 460.9,137.7 462.9,138.4 465.0,139.0 467.1,139.7 469.1,140.3 471.2,140.9 473.3,141.5 475.3,142.1 477.4,142.7 479.5,143.3 481.5,143.9 483.6,144.5 485.7,145.1 487.7,145.7 489.8,146.3 491.9,146.8 493.9,147.4 496.0,148.0 498.1,148.5 500.1,149.1 502.2,149.6 504.3,150.1 506.3,150.7 508.4,151.2 510.5,151.7 512.5,152.2 514.6,152.7 516.7,153.2 518.7,153.7 520.8,154.2 522.9,154.7 524.9,155.2 527.0,155.6 529.1,156.1 531.1,156.6 533.2,157.0 535.3,157.5 537.3,157.9 539.4,158.4 541.5,158.8 543.5,159.2 545.6,159.7 547.7,160.1 549.7,160.5 551.8,160.9 553.9,161.3 555.9,161.7 558.0,162.1 560.1,162.5 562.1,162.9 564.2,163.3 566.3,163.6 568.3,164.0 570.4,164.4 572.5,164.7 574.5,165.1 576.6,165.4 578.7,165.8 580.7,166.1 582.8,166.5 584.9,166.8 586.9,167.1 589.0,167.5 591.1,167.8 593.1,168.1 595.2,168.4 597.3,168.7 599.3,169.0 601.4,169.3 603.5,169.6 605.5,169.9 607.6,170.2 609.7,170.5 611.7,170.8 613.8,171.1 615.9,171.4 617.9,171.6 620.0,171.9"/><polyline data-s="4" fill="none" stroke="var(--o)" stroke-width="1.8" stroke-dasharray="7 6" stroke-linejoin="round" points="76.5,340.9 78.5,329.7 80.6,319.2 82.7,309.1 84.7,299.5 86.8,290.3 88.9,281.6 90.9,273.3 93.0,265.5 95.1,258.0 97.1,250.9 99.2,244.1 101.3,237.7 103.3,231.6 105.4,225.8 107.5,220.3 109.5,215.1 111.6,210.2 113.7,205.5 115.7,201.1 117.8,196.9 119.9,192.9 121.9,189.1 124.0,185.5 126.1,182.1 128.1,178.9 130.2,175.8 132.3,172.9 134.3,170.2 136.4,167.6 138.5,165.1 140.5,162.8 142.6,160.5 144.7,158.4 146.7,156.4 148.8,154.5 150.9,152.7 152.9,150.9 155.0,149.3 157.1,147.7 159.1,146.2 161.2,144.7 163.3,143.3 165.3,142.0 167.4,140.7 169.5,139.5 171.5,138.3 173.6,137.2 175.7,136.1 177.7,135.0 179.8,134.0 181.9,133.0 183.9,132.0 186.0,131.1 188.1,130.1 190.1,129.2 192.2,128.4 194.3,127.5 196.3,126.6 198.4,125.8 200.5,125.0 202.5,124.2 204.6,123.4 206.7,122.7 208.7,121.9 210.8,121.1 212.9,120.4 214.9,119.7 217.0,119.0 219.1,118.2 221.1,117.5 223.2,116.9 225.3,116.2 227.3,115.5 229.4,114.8 231.5,114.2 233.5,113.5 235.6,112.9 237.7,112.3 239.7,111.7 241.8,111.0 243.9,110.5 245.9,109.9 248.0,109.3 250.1,108.7 252.1,108.2 254.2,107.7 256.3,107.1 258.3,106.6 260.4,106.2 262.5,105.7 264.5,105.2 266.6,104.8 268.7,104.4 270.7,103.9 272.8,103.6 274.9,103.2 276.9,102.8 279.0,102.5 281.1,102.2 283.1,101.9 285.2,101.6 287.3,101.4 289.3,101.1 291.4,100.9 293.5,100.7 295.5,100.6 297.6,100.4 299.7,100.3 301.7,100.2 303.8,100.1 305.9,100.0 307.9,100.0 310.0,100.0 312.1,100.0 314.1,100.0 316.2,100.1 318.3,100.2 320.3,100.3 322.4,100.4 324.5,100.6 326.5,100.7 328.6,100.9 330.7,101.1 332.7,101.4 334.8,101.6 336.9,101.9 338.9,102.2 341.0,102.5 343.1,102.8 345.1,103.2 347.2,103.6 349.3,103.9 351.3,104.4 353.4,104.8 355.5,105.2 357.5,105.7 359.6,106.2 361.7,106.6 363.7,107.1 365.8,107.7 367.9,108.2 369.9,108.7 372.0,109.3 374.1,109.9 376.1,110.5 378.2,111.0 380.3,111.7 382.3,112.3 384.4,112.9 386.5,113.5 388.5,114.2 390.6,114.8 392.7,115.5 394.7,116.2 396.8,116.9 398.9,117.5 400.9,118.2 403.0,119.0 405.1,119.7 407.1,120.4 409.2,121.1 411.3,121.9 413.3,122.7 415.4,123.4 417.5,124.2 419.5,125.0 421.6,125.8 423.7,126.6 425.7,127.5 427.8,128.4 429.9,129.2 431.9,130.1 434.0,131.1 436.1,132.0 438.1,133.0 440.2,134.0 442.3,135.0 444.3,136.1 446.4,137.2 448.5,138.3 450.5,139.5 452.6,140.7 454.7,142.0 456.7,143.3 458.8,144.7 460.9,146.2 462.9,147.7 465.0,149.3 467.1,150.9 469.1,152.7 471.2,154.5 473.3,156.4 475.3,158.4 477.4,160.5 479.5,162.8 481.5,165.1 483.6,167.6 485.7,170.2 487.7,172.9 489.8,175.8 491.9,178.9 493.9,182.1 496.0,185.5 498.1,189.1 500.1,192.9 502.2,196.9 504.3,201.1 506.3,205.5 508.4,210.2 510.5,215.1 512.5,220.3 514.6,225.8 516.7,231.6 518.7,237.7 520.8,244.1 522.9,250.9 524.9,258.0 527.0,265.5 529.1,273.3 531.1,281.6 533.2,290.3 535.3,299.5 537.3,309.1 539.4,319.2 541.5,329.7 543.5,340.9"/><polyline data-s="5" fill="none" stroke="var(--m)" stroke-width="1.8" stroke-dasharray="7 6" stroke-linejoin="round" points="90.9,347.7 93.0,328.5 95.1,310.9 97.1,294.8 99.2,280.2 101.3,266.9 103.3,254.7 105.4,243.6 107.5,233.6 109.5,224.4 111.6,216.1 113.7,208.5 115.7,201.6 117.8,195.4 119.9,189.7 121.9,184.5 124.0,179.8 126.1,175.6 128.1,171.7 130.2,168.2 132.3,165.0 134.3,162.1 136.4,159.4 138.5,156.9 140.5,154.7 142.6,152.7 144.7,150.8 146.7,149.0 148.8,147.4 150.9,145.9 152.9,144.5 155.0,143.2 157.1,142.0 159.1,140.8 161.2,139.7 163.3,138.7 165.3,137.7 167.4,136.8 169.5,135.9 171.5,135.0 173.6,134.1 175.7,133.3 177.7,132.5 179.8,131.7 181.9,130.9 183.9,130.1 186.0,129.4 188.1,128.6 190.1,127.9 192.2,127.2 194.3,126.4 196.3,125.7 198.4,125.0 200.5,124.3 202.5,123.6 204.6,122.9 206.7,122.2 208.7,121.5 210.8,120.8 212.9,120.1 214.9,119.4 217.0,118.7 219.1,118.1 221.1,117.4 223.2,116.7 225.3,116.1 227.3,115.4 229.4,114.8 231.5,114.1 233.5,113.5 235.6,112.9 237.7,112.2 239.7,111.6 241.8,111.0 243.9,110.4 245.9,109.9 248.0,109.3 250.1,108.7 252.1,108.2 254.2,107.7 256.3,107.1 258.3,106.6 260.4,106.2 262.5,105.7 264.5,105.2 266.6,104.8 268.7,104.4 270.7,103.9 272.8,103.6 274.9,103.2 276.9,102.8 279.0,102.5 281.1,102.2 283.1,101.9 285.2,101.6 287.3,101.4 289.3,101.1 291.4,100.9 293.5,100.7 295.5,100.6 297.6,100.4 299.7,100.3 301.7,100.2 303.8,100.1 305.9,100.0 307.9,100.0 310.0,100.0 312.1,100.0 314.1,100.0 316.2,100.1 318.3,100.2 320.3,100.3 322.4,100.4 324.5,100.6 326.5,100.7 328.6,100.9 330.7,101.1 332.7,101.4 334.8,101.6 336.9,101.9 338.9,102.2 341.0,102.5 343.1,102.8 345.1,103.2 347.2,103.6 349.3,103.9 351.3,104.4 353.4,104.8 355.5,105.2 357.5,105.7 359.6,106.2 361.7,106.6 363.7,107.1 365.8,107.7 367.9,108.2 369.9,108.7 372.0,109.3 374.1,109.9 376.1,110.4 378.2,111.0 380.3,111.6 382.3,112.2 384.4,112.9 386.5,113.5 388.5,114.1 390.6,114.8 392.7,115.4 394.7,116.1 396.8,116.7 398.9,117.4 400.9,118.1 403.0,118.7 405.1,119.4 407.1,120.1 409.2,120.8 411.3,121.5 413.3,122.2 415.4,122.9 417.5,123.6 419.5,124.3 421.6,125.0 423.7,125.7 425.7,126.4 427.8,127.2 429.9,127.9 431.9,128.6 434.0,129.4 436.1,130.1 438.1,130.9 440.2,131.7 442.3,132.5 444.3,133.3 446.4,134.1 448.5,135.0 450.5,135.9 452.6,136.8 454.7,137.7 456.7,138.7 458.8,139.7 460.9,140.8 462.9,142.0 465.0,143.2 467.1,144.5 469.1,145.9 471.2,147.4 473.3,149.0 475.3,150.8 477.4,152.7 479.5,154.7 481.5,156.9 483.6,159.4 485.7,162.1 487.7,165.0 489.8,168.2 491.9,171.7 493.9,175.6 496.0,179.8 498.1,184.5 500.1,189.7 502.2,195.4 504.3,201.6 506.3,208.5 508.4,216.1 510.5,224.4 512.5,233.6 514.6,243.6 516.7,254.7 518.7,266.9 520.8,280.2 522.9,294.8 524.9,310.9 527.0,328.5 529.1,347.7"/></svg></div>
+  </div>
+</div>
+
+<div class="pg" data-n="11">
+  <p class="h" data-s="0">Example 3 &mdash; (<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 5)<i>y</i>&#8243; + <i>y</i> = 0</p>
+  <div class="split">
+    <div class="sl" style="flex:0 0 45%">
+      <p class="e t" data-s="1"><i>P</i> = 0:&nbsp; <i>x</i> = <span class="fr"><span>2 &plusmn; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">4 &minus; 20</span></span></span><span>2</span></span> = 1 &plusmn; 2<i>i</i></p>
+      <p class="e t" data-s="2"><i>x</i><sub>0</sub> = 0:&nbsp; distance <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">1<sup>2</sup> + 2<sup>2</sup></span></span> = <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">5</span></span>, so &rho; &ge; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">5</span></span></p>
+      <p class="e t" data-s="3"><i>x</i><sub>0</sub> = 4:&nbsp; distance <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">3<sup>2</sup> + 2<sup>2</sup></span></span> = <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">13</span></span>, so &rho; &ge; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">13</span></span></p>
+      <p class="e t" data-s="4"><i>x</i><sub>0</sub> = 1:&nbsp; distance 2, so &rho; &ge; 2</p>
+      <p class="l" data-s="5">Draw the circle around <i>x</i><sub>0</sub> that just reaches the nearest zero. The series converges at least inside it.</p>
+      <p class="a" data-s="6">&#8627; a case with real zeros.</p>
+    </div>
+    <div class="sr"><svg class="df sp" viewBox="-58 -34 720 424" preserveAspectRatio="xMidYMid meet"><g data-s="2"><g stroke="var(--dm)" stroke-width="1.2"><line x1="0" y1="350" x2="644" y2="350"/><line x1="0" y1="350" x2="0" y2="-8"/><line x1="-7" y1="350" x2="0" y2="350"/><line x1="-7" y1="262.5" x2="0" y2="262.5"/><line x1="-7" y1="175" x2="0" y2="175"/><line x1="-7" y1="87.5" x2="0" y2="87.5"/><line x1="-7" y1="0" x2="0" y2="0"/><line x1="21.9" y1="350" x2="21.9" y2="357"/><line x1="109.4" y1="350" x2="109.4" y2="357"/><line x1="196.9" y1="350" x2="196.9" y2="357"/><line x1="284.4" y1="350" x2="284.4" y2="357"/><line x1="371.9" y1="350" x2="371.9" y2="357"/><line x1="459.4" y1="350" x2="459.4" y2="357"/><line x1="546.9" y1="350" x2="546.9" y2="357"/></g><g fill="var(--dm)" font-size="15" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="355" text-anchor="end">−4</text><text x="-12" y="267.5" text-anchor="end">−2</text><text x="-12" y="180" text-anchor="end">0</text><text x="-12" y="92.5" text-anchor="end">2</text><text x="-12" y="5" text-anchor="end">4</text><text x="21.9" y="375" text-anchor="middle">−4</text><text x="109.4" y="375" text-anchor="middle">−2</text><text x="196.9" y="375" text-anchor="middle">0</text><text x="284.4" y="375" text-anchor="middle">2</text><text x="371.9" y="375" text-anchor="middle">4</text><text x="459.4" y="375" text-anchor="middle">6</text><text x="546.9" y="375" text-anchor="middle">8</text></g><g fill="var(--dm)" font-size="17" font-style="italic" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="-14" text-anchor="end">Im</text><text x="650" y="355">Re</text></g></g><g data-s="2" stroke="var(--w)" stroke-width="2.1" stroke-linecap="round"></g><circle data-s="1" cx="240.6" cy="87.5" r="7" fill="var(--m)"/><circle data-s="1" cx="240.6" cy="262.5" r="7" fill="var(--m)"/><circle data-s="2" cx="196.9" cy="175.0" r="6" fill="var(--c)"/><circle data-s="2" cx="196.9" cy="175.0" r="97.8" fill="var(--c)" fill-opacity=".10" stroke="var(--c)" stroke-width="2.2" stroke-dasharray="7 6"/><circle data-s="3" cx="371.9" cy="175.0" r="6" fill="var(--c)"/><circle data-s="3" cx="371.9" cy="175.0" r="157.8" fill="var(--c)" fill-opacity=".10" stroke="var(--c)" stroke-width="2.2" stroke-dasharray="7 6"/></svg></div>
+  </div>
+</div>
+
+<div class="pg" data-n="12">
+  <p class="h" data-s="0">Example 4 &mdash; &ldquo;at least&rdquo;, not &ldquo;exactly&rdquo;</p>
+  <p class="e" data-s="1"><span class="bw">(1 &minus; <i>x</i><sup>2</sup>)<i>y</i>&#8243; &minus; 2<i>x</i><i>y</i>&#8242; + 6<i>y</i> = 0</span></p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="2"><i>P</i> = 1 &minus; <i>x</i><sup>2</sup> = 0 at <i>x</i> = &plusmn;1</p>
+      <p class="e t" data-s="3"><i>x</i><sub>0</sub> = 0:&nbsp; &rho; &ge; 1</p>
+      <p class="e t" data-s="4"><i>x</i><sub>0</sub> = <span class="fr"><span>1</span><span>2</span></span>:&nbsp; the nearest zero is 1, so &rho; &ge; <span class="fr"><span>1</span><span>2</span></span></p>
+      <p class="e t" data-s="5"><i>x</i><sub>0</sub> = 3:&nbsp; the nearest zero is 1, so &rho; &ge; 2</p>
+    </div>
+    <div>
+      <p class="e t" data-s="6"><i>y</i> = 1 &minus; 3<i>x</i><sup>2</sup> is a solution:</p>
+      <p class="e t" data-s="7">(1 &minus; <i>x</i><sup>2</sup>)(&minus;6) &minus; 2<i>x</i>(&minus;6<i>x</i>) + 6(1 &minus; 3<i>x</i><sup>2</sup>) = 0&nbsp; &#10003;</p>
+      <p class="l" data-s="8">This polynomial is fine for every <i>x</i>, so its radius is &infin;, more than 1.</p>
+      <p class="l" data-s="9">The other solution is not a polynomial, and its series around 0 has radius exactly 1. The theorem must cover every solution, so it can only promise &ldquo;at least 1&rdquo;.</p>
+      <p class="a" data-s="10">&#8627; call it out.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="13">
+  <p class="h" data-s="0">Call it out &mdash; a lower bound for the radius</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; (<i>x</i><sup>2</sup> &minus; 9)<i>y</i>&#8243; + <i>y</i> = 0,&nbsp; <i>x</i><sub>0</sub> = 0</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; the same equation,&nbsp; <i>x</i><sub>0</sub> = 1</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; (<i>x</i><sup>2</sup> + 4)<i>y</i>&#8243; + <i>xy</i> = 0,&nbsp; <i>x</i><sub>0</sub> = 0</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; the same equation,&nbsp; <i>x</i><sub>0</sub> = 1</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; <i>y</i>&#8243; + (cos <i>x</i>)<i>y</i>&#8242; + <b>e</b><sup><i>x</i></sup><i>y</i> = 0,&nbsp; any <i>x</i><sub>0</sub></p>
+      <p class="e t" data-s="1"><span class="g">f.</span>&nbsp; (<i>x</i><sup>2</sup> + 6<i>x</i> + 13)<i>y</i>&#8243; + <i>y</i> = 0,&nbsp; <i>x</i><sub>0</sub> = 0</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; zeros &plusmn;3:&nbsp; &rho; &ge; 3</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; nearest zero 3:&nbsp; &rho; &ge; 2</p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; zeros &plusmn;2<i>i</i>:&nbsp; &rho; &ge; 2</p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">1 + 4</span></span> = <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">5</span></span>:&nbsp; &rho; &ge; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">5</span></span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; no singular points:&nbsp; &rho; = &infin;</p>
+      <p class="e t" data-s="7"><span class="g">f.</span>&nbsp; zeros &minus;3 &plusmn; 2<i>i</i>:&nbsp; &rho; &ge; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">13</span></span></p>
+      <p class="a" data-s="8">&#8627; find the zeros of <i>P</i> first, then measure from <i>x</i><sub>0</sub>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="14">
+  <p class="h" data-s="0">Example 5 &mdash; recurrence and radius together</p>
+  <p class="e" data-s="1"><span class="bw">(<i>x</i><sup>2</sup> + 1)<i>y</i>&#8243; + <i>x</i><i>y</i>&#8242; &minus; <i>y</i> = 0</span></p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="2"><i>x</i><sup>2</sup><i>y</i>&#8243; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>n</i>(<i>n</i> &minus; 1)<i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="3"><i>y</i>&#8243; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="4"><i>x</i><i>y</i>&#8242; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>n</i><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup>,&nbsp; &minus;<i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>(&minus;<i>a</i><sub><i>n</i></sub>)<i>x</i><sup><i>n</i></sup></p>
+      <p class="l" data-s="5">All four sums may start at <i>n</i> = 0: the extra terms are 0.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="6">(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub> + [<i>n</i>(<i>n</i> &minus; 1) + <i>n</i> &minus; 1]<i>a</i><sub><i>n</i></sub> = 0</p>
+      <p class="e t" data-s="7"><i>n</i>(<i>n</i> &minus; 1) + <i>n</i> &minus; 1 = <i>n</i><sup>2</sup> &minus; 1 = (<i>n</i> &minus; 1)(<i>n</i> + 1)</p>
+      <p class="e" data-s="8"><span class="bx"><i>a</i><sub><i>n</i>+2</sub> = &minus;<span class="fr"><span>(<i>n</i> &minus; 1)<i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 2</span></span></span></p>
+      <p class="e t" data-s="9"><i>n</i> = 1:&nbsp; <i>a</i><sub>3</sub> = 0, so the odd family stops:&nbsp; <i>y</i><sub>2</sub> = <i>x</i></p>
+      <p class="a" data-s="10">&#8627; the even family, and the radius.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="15">
+  <p class="h" data-s="0">Example 5 &mdash; the even solution and its radius</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>a</i><sub>2</sub> = <span class="fr"><span>1</span><span>2</span></span>,&nbsp; <i>a</i><sub>4</sub> = &minus;<span class="fr"><span>1 &middot; (1/2)</span><span>4</span></span> = &minus;<span class="fr"><span>1</span><span>8</span></span>,&nbsp; <i>a</i><sub>6</sub> = &minus;<span class="fr"><span>3 &middot; (&minus;1/8)</span><span>6</span></span> = <span class="fr"><span>1</span><span>16</span></span>&nbsp; <span class="d"><i>a</i><sub>0</sub> = 1</span></p>
+      <p class="e" data-s="2"><span class="bx"><i>y</i><sub>1</sub> = 1 + <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> &minus; <span class="fr"><span><i>x</i><sup>4</sup></span><span>8</span></span> + <span class="fr"><span><i>x</i><sup>6</sup></span><span>16</span></span> &minus; &hellip;</span></p>
+      <p class="l" data-s="3">This is the series of <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">1 + <i>x</i><sup>2</sup></span></span>.</p>
+      <p class="e t" data-s="4">check:&nbsp; <i>y</i><sub>1</sub>&#8242; = <span class="fr"><span><i>x</i></span><span><span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">1 + <i>x</i><sup>2</sup></span></span></span></span>,&nbsp; <i>y</i><sub>1</sub>&#8243; = (1 + <i>x</i><sup>2</sup>)<sup>&minus;3/2</sup>, and the three terms add to 0&nbsp; &#10003;</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">The radius</p>
+      <p class="e t" data-s="5"><i>P</i> = <i>x</i><sup>2</sup> + 1: zeros &plusmn;<i>i</i>, so &rho; &ge; 1</p>
+      <p class="e t" data-s="6"><i>y</i><sub>2</sub> = <i>x</i>: radius &infin;</p>
+      <p class="e t" data-s="7"><span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">1 + <i>x</i><sup>2</sup></span></span> has trouble at &plusmn;<i>i</i>: radius exactly 1</p>
+      <p class="l" data-s="8">Here the bound 1 is the true radius of <i>y</i><sub>1</sub>, while <i>y</i><sub>2</sub> goes farther. The theorem speaks for every solution at once.</p>
+      <p class="a" data-s="9">&#8627; call it out.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="16">
+  <p class="h" data-s="0">Call it out &mdash; both tools</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>y</i>&#8243; + (sin <i>x</i>)<i>y</i> = 0, <i>y</i>(0) = 1, <i>y</i>&#8242;(0) = 0:&nbsp; <i>y</i>&#8243;(0)</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; the same:&nbsp; <i>y</i>&#8244;(0)</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; the same:&nbsp; <i>a</i><sub>3</sub></p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; (<i>x</i><sup>2</sup> &minus; 4<i>x</i> + 5)<i>y</i>&#8243; + <i>y</i> = 0,&nbsp; <i>x</i><sub>0</sub> = 0:&nbsp; &rho; &ge; ?</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; the same equation,&nbsp; <i>x</i><sub>0</sub> = 2</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; &minus;sin 0 &middot; 1 = 0</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; <i>y</i>&#8244; = &minus;(cos <i>x</i>)<i>y</i> &minus; (sin <i>x</i>)<i>y</i>&#8242;:&nbsp; &minus;1</p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <span class="fr"><span>&minus;1</span><span>3!</span></span> = &minus;<span class="fr"><span>1</span><span>6</span></span></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; zeros 2 &plusmn; <i>i</i>:&nbsp; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">4 + 1</span></span> = <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">5</span></span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; straight above and below:&nbsp; 1</p>
+      <p class="a" data-s="7">&#8627; derivatives for the coefficients, the zeros of <i>P</i> for the radius.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="17">
+  <p class="h" data-s="0">Your turn &mdash; three short problems</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">1.</span>&nbsp; <i>y</i>&#8243; + <b>e</b><sup>&minus;<i>x</i></sup><i>y</i> = 0, <i>y</i>(0) = 1, <i>y</i>&#8242;(0) = 1: find <i>y</i>&#8243;(0), <i>y</i>&#8244;(0), <i>y</i><sup>(4)</sup>(0), and the series up to <i>x</i><sup>4</sup>.</p>
+      <p class="e t" data-s="2"><span class="g">2.</span>&nbsp; (<i>x</i><sup>2</sup> + 16)<i>y</i>&#8243; + <i>y</i> = 0: a lower bound for the radius around <i>x</i><sub>0</sub> = 3.</p>
+      <p class="e t" data-s="3"><span class="g">3.</span>&nbsp; <i>x</i>(<i>x</i><sup>2</sup> + 1)<i>y</i>&#8243; + <i>y</i>&#8242; + <i>y</i> = 0: all singular points, real or complex.</p>
+      <p class="e" data-s="3"><span class="bx">6 minutes. Do 1 first.</span></p>
+      <p class="l" data-s="3"><span class="g">Bonus:</span> number 3: a lower bound for the radius around <i>x</i><sub>0</sub> = 1.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="4"><span class="g">1.</span>&nbsp; <span class="v"><i>y</i>&#8243;(0) = &minus;1, <i>y</i>&#8244;(0) = 0, <i>y</i><sup>(4)</sup>(0) = 2</span>:&nbsp; <span class="v"><i>y</i> = 1 + <i>x</i> &minus; <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> + <span class="fr"><span><i>x</i><sup>4</sup></span><span>12</span></span> + &hellip;</span></p>
+      <p class="e t" data-s="5"><span class="g">2.</span>&nbsp; zeros &plusmn;4<i>i</i>:&nbsp; <span class="v">&rho; &ge; <span style="white-space:nowrap">&radic;<span style="border-top:1.5px solid currentColor;padding:0 .1em">9 + 16</span></span> = 5</span></p>
+      <p class="e t" data-s="6"><span class="g">3.</span>&nbsp; <span class="v"><i>x</i> = 0, &plusmn;<i>i</i></span></p>
+      <p class="e t" data-s="7"><span class="g">bonus.</span>&nbsp; <span class="v">nearest is 0, at distance 1:&nbsp; &rho; &ge; 1</span></p>
+      <p class="a" data-s="8">&#8627; number 1: <i>y</i>&#8244; = <b>e</b><sup>&minus;<i>x</i></sup><i>y</i> &minus; <b>e</b><sup>&minus;<i>x</i></sup><i>y</i>&#8242; = 1 &minus; 1 = 0 at <i>x</i> = 0.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="18">
+  <p class="h" data-s="0">True or false?</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>y</i>&#8243; + (sin <i>x</i>)<i>y</i> = 0: every point is ordinary.</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; The series of <span class="fr"><span>1</span><span>1 + <i>x</i><sup>2</sup></span></span> around 0 converges for every <i>x</i>.</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; The theorem gives the exact radius of every series solution.</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; (<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 5)<i>y</i>&#8243; + <i>y</i> = 0 around <i>x</i><sub>0</sub> = 1: &rho; &ge; 2.</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; At an ordinary point, <i>y</i>&#8243;(<i>x</i><sub>0</sub>) can be read from the equation.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d">sin <i>x</i> is analytic everywhere</span></p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; <span class="n">False</span>&nbsp; <span class="d">radius 1: zeros at &plusmn;<i>i</i></span></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <span class="n">False</span>&nbsp; <span class="d">only &ldquo;at least&rdquo;: Example 4</span></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d">Example 3</span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d"><i>y</i>&#8243; = &minus;<i>p</i><i>y</i>&#8242; &minus; <i>q</i><i>y</i></span></p>
+      <p class="a" data-s="7">&#8627; the summary card is next.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="19">
+  <p class="h" data-s="0">Summary card</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Ordinary points</p>
+      <p class="e t" data-s="1">divide by <i>P</i>: <i>p</i> = <i>Q</i>/<i>P</i>, <i>q</i> = <i>R</i>/<i>P</i></p>
+      <p class="e t" data-s="2">polynomials: ordinary exactly when <i>P</i>(<i>x</i><sub>0</sub>) &ne; 0, after canceling</p>
+      <p class="e t" data-s="3">radius  &ge; distance from <i>x</i><sub>0</sub> to the nearest zero of <i>P</i>, complex zeros included</p>
+      <p class="e t" data-s="4">a lower bound only</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">Coefficients from derivatives</p>
+      <p class="e t" data-s="5"><i>a</i><sub><i>n</i></sub> = <span class="fr"><span><i>y</i><sup>(<i>n</i>)</sup>(<i>x</i><sub>0</sub>)</span><span><i>n</i>!</span></span></p>
+      <p class="e t" data-s="6"><i>a</i><sub>0</sub>, <i>a</i><sub>1</sub> given; <i>y</i>&#8243;(<i>x</i><sub>0</sub>) from the equation</p>
+      <p class="e t" data-s="7">differentiate the equation for <i>y</i>&#8244;, <i>y</i><sup>(4)</sup>, &hellip;</p>
+      <p class="e" data-s="8"><span class="bx">best when <i>p</i> or <i>q</i> is not a polynomial</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="20">
+  <p class="h" data-s="0">Next</p>
+  <div class="two">
+    <div>
+      <p class="l" data-s="1"><span class="g">Fri Dec 4</span>: &sect;5.4 &mdash; Euler&rsquo;s equation and regular singular points: what happens when <i>x</i><sub>0</sub> is <span class="v">not</span> ordinary.</p>
+    </div>
+    <div>
+      <p class="lb" data-s="2">Before Friday</p>
+      <p class="l" data-s="2">Read &sect;5.3. Redo Examples 1 and 3 on paper.</p>
+      <p class="e" data-s="3"><span class="bx">Questions: office hours, the Carmen discussion board, or email.</span></p>
+    </div>
+  </div>
+</div>
+
+<canvas id="ink"></canvas>
+<canvas id="wet"></canvas>
+<div id="edge"></div>
+
+<div id="hint">
+  <b>Math 2255 &mdash; Lecture 1</b><br><br>
+  <kbd>&#9654;</kbd> buttons (top right and bottom), or arrow keys<br>
+  <kbd>&#9664;</kbd> goes back<br>
+  <kbd>1</kbd>&ndash;<kbd>5</kbd> pen colour &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>C</kbd> clear ink<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>T</kbd> hide toolbar &nbsp; <kbd>G</kbd> writing zones<br>
+  <kbd>R</kbd> reset timer&nbsp;&nbsp;&nbsp;<kbd>D</kbd> dark / light<br><br><span style="color:var(--dm)">Pages turn with the arrow buttons only,<br>so nothing you touch by accident moves the board.<br><br>The toolbar hides itself after a few seconds.<br>Tap the very bottom edge to bring it back.</span><br><br>
+  <span style="color:var(--dm)">Only the Apple Pencil draws.<br>
+  Your palm and fingers leave no marks.<br><br>Tap anywhere to begin.</span>
+</div>
+
+<div id="bar">
+  <span class="pen sel" data-i="0" style="background:#F0EFE8"></span>
+  <span class="pen" data-i="1" style="background:#E3E34B"></span>
+  <span class="pen" data-i="2" style="background:#45CFC2"></span>
+  <span class="pen" data-i="3" style="background:#E85CD2"></span>
+  <span class="pen" data-i="4" style="background:#F09A42"></span>
+  <button class="btn" id="th">Pen M</button>
+  <button class="btn" id="hd">HD</button>
+  <button class="btn" id="er">Erase</button>
+  <button class="btn" id="cl">Clear</button>
+  <span class="sp"></span>
+  <button class="btn nav" id="prev">&#9664;</button>
+  <span id="pos">1 / 20</span>
+  <button class="btn nav" id="next">&#9654;</button>
+  <span class="sp"></span>
+  <span id="clk">00:00</span>
+  <button class="btn" id="tm">Light</button>
+  <button class="btn" id="fs">Full</button>
+  <button class="btn" id="hp">?</button>
+</div>
+</div>
+
+<script>
+(function(){
+var pgs=[].slice.call(document.querySelectorAll('.pg'));
+var maxStep=pgs.map(function(p){
+  var m=0;[].forEach.call(p.querySelectorAll('[data-s]'),function(e){
+    m=Math.max(m,+e.getAttribute('data-s'));});return m;});
+var P=0,S=0;
+var cv=document.getElementById('ink');
+var cx=cv.getContext('2d',{desynchronized:true,alpha:true})||cv.getContext('2d');
+var strokes=pgs.map(function(){return [];});
+var DPRCAP=1.5;
+var PAL={dark: ['#F0EFE8','#E3E34B','#45CFC2','#E85CD2','#F09A42'],
+          light:['#16181B','#8F6A05','#0E7A70','#A0198A','#B4530A']};
+var theme='dark', ci=0, wid=4.2, erase=false, drawing=false, cur=null;
+function inks(){return PAL[theme];}
+var WIDS=[3.0,4.2,6.0],wi=1;
+
+function fit(){
+  var r=Math.min(window.devicePixelRatio||1,DPRCAP);
+  cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r);
+  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  wet.width=cv.width;wet.height=cv.height;
+  wet.style.width=innerWidth+'px';wet.style.height=innerHeight+'px';
+  wx.setTransform(r,0,0,r,0,0);wetBox=null;
+  cx.setTransform(r,0,0,r,0,0);syncRect();redraw();
+}
+function setStyle(st){
+  cx.lineCap='round';cx.lineJoin='round';
+  cx.strokeStyle=inks()[st.ci];cx.lineWidth=st.w;
+  cx.globalCompositeOperation=st.e?'destination-out':'source-over';
+}
+function strokePath(st){
+  if(st.pts.length<2)return;
+  setStyle(st);
+  cx.beginPath();cx.moveTo(st.pts[0].x,st.pts[0].y);
+  for(var i=1;i<st.pts.length;i++){
+    var a=st.pts[i-1],b=st.pts[i];
+    cx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);
+  }
+  cx.stroke();
+}
+// full repaint only on page change / clear / resize -- never while drawing
+function redraw(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  strokes[P].forEach(strokePath);
+  cx.globalCompositeOperation='source-over';
+}
+function show(){
+  pgs.forEach(function(p,i){p.classList.toggle('on',i===P);});
+  [].forEach.call(pgs[P].querySelectorAll('[data-s]'),function(e){
+    var from=+e.getAttribute('data-s');
+    var u=e.getAttribute('data-until');
+    var until=(u===null||u==='')?1e9:+u;
+    var live=(S>=from && S<=until);
+    e.classList.toggle('vis', live);
+    if(u!==null&&u!=='') e.classList.toggle('gone', S>until);});
+  var pt=(P+1)+' / '+pgs.length;
+  document.getElementById('pos').textContent=pt;
+  var p2=document.getElementById('pos2'); if(p2)p2.textContent=pt;
+  redraw();
+}
+function next(){ if(S<maxStep[P]){S++;} else if(P<pgs.length-1){P++;S=0;} show(); }
+function prev(){ if(S>0){S--;} else if(P>0){P--;S=maxStep[P];} show(); }
+function pgUp(){ if(P>0){P--;S=maxStep[P];show();} }
+function pgDn(){ if(P<pgs.length-1){P++;S=maxStep[P];show();} }
+
+// ---- pencil drawing ----
+var RC={left:0,top:0};
+function syncRect(){RC=cv.getBoundingClientRect();}
+function xy(e){return {x:e.clientX-RC.left,y:e.clientY-RC.top};}
+function isPen(e){
+  if(e.pointerType==='pen')return true;
+  if(e.pointerType==='touch'&&(e.width||99)<=12&&(e.height||99)<=12)return true;
+  return false;
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!isPen(e))return;
+  e.preventDefault();drawing=true;syncRect();
+  var p=xy(e),w=erase?26:wid*(0.55+0.9*(e.pressure||0.5));
+  cur={ci:ci,w:w,e:erase,pts:[p]};strokes[P].push(cur);
+  setStyle(cur);
+  cx.beginPath();cx.arc(p.x,p.y,Math.max(w,1)/2,0,6.2832);
+  cx.fillStyle=inks()[cur.ci];cx.fill();
+  cx.globalCompositeOperation='source-over';
+},{passive:false});
+var pend=[],rafId=0,MINSTEP=1.7;
+var wet=document.getElementById('wet');
+var wx=wet.getContext('2d',{desynchronized:true})||wet.getContext('2d');
+var wetBox=null;
+function clearWet(){
+  if(!wetBox)return;
+  wx.clearRect(wetBox[0]-4,wetBox[1]-4,wetBox[2]-wetBox[0]+8,wetBox[3]-wetBox[1]+8);
+  wetBox=null;
+}
+function drawPredicted(e){
+  clearWet();
+  if(!cur||!e.getPredictedEvents)return;
+  var pr=e.getPredictedEvents(); if(!pr.length)return;
+  var a=cur.pts[cur.pts.length-1];
+  var x0=a.x,y0=a.y,x1=a.x,y1=a.y;
+  wx.lineCap='round';wx.lineJoin='round';
+  wx.strokeStyle=cur.c;wx.lineWidth=cur.w;
+  wx.globalCompositeOperation=cur.e?'destination-out':'source-over';
+  wx.beginPath();wx.moveTo(a.x,a.y);
+  for(var i=0;i<pr.length;i++){
+    var p=xy(pr[i]); wx.lineTo(p.x,p.y);
+    if(p.x<x0)x0=p.x; if(p.y<y0)y0=p.y;
+    if(p.x>x1)x1=p.x; if(p.y>y1)y1=p.y;
+  }
+  wx.stroke();
+  wetBox=[x0-cur.w,y0-cur.w,x1+cur.w,y1+cur.w];
+}
+function flush(){
+  rafId=0;
+  clearWet();
+  if(!cur||!pend.length)return;
+  setStyle(cur);
+  cx.beginPath();
+  var a=cur.pts[cur.pts.length-1];
+  cx.moveTo(a.x,a.y);
+  for(var i=0;i<pend.length;i++){ cx.lineTo(pend[i].x,pend[i].y); cur.pts.push(pend[i]); }
+  cx.stroke();
+  cx.globalCompositeOperation='source-over';
+  pend.length=0;
+}
+cv.addEventListener('pointermove',function(e){
+  if(!drawing||!isPen(e))return;
+  e.preventDefault();
+  var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  var last=pend.length?pend[pend.length-1]:cur.pts[cur.pts.length-1];
+  for(var i=0;i<evs.length;i++){
+    var p=xy(evs[i]);
+    var dx=p.x-last.x, dy=p.y-last.y;
+    if(dx*dx+dy*dy < MINSTEP) continue;
+    pend.push(p); last=p;
+  }
+  if(pend.length && !rafId) rafId=requestAnimationFrame(flush);
+  drawPredicted(e);
+},{passive:false});
+function end(e){ if(e.pointerType&&!isPen(e))return;
+  if(rafId){cancelAnimationFrame(rafId);rafId=0;} flush();
+  clearWet(); drawing=false;cur=null;pend.length=0; }
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+
+// ---- buttons only. no tap-to-advance, no swipe. ----
+cv.addEventListener('pointerup',function(e){
+  if(isPen(e))return;
+  startClk();
+  var h=document.getElementById('hint');
+  if(!h.classList.contains('hide')) h.classList.add('hide');
+  showChrome();
+});
+
+function bindNav(id,fn){
+  var el=document.getElementById(id); if(!el)return;
+  var go=function(e){ e.preventDefault(); e.stopPropagation(); fn(); startClk(); };
+  el.addEventListener('click',go);
+  el.addEventListener('touchend',go,{passive:false});
+}
+bindNav('prev',prev); bindNav('next',next);
+bindNav('prev2',prev); bindNav('next2',next);
+
+
+// ---- toolbar ----
+[].forEach.call(document.querySelectorAll('.pen'),function(b){
+  b.onclick=function(){
+    [].forEach.call(document.querySelectorAll('.pen'),function(x){x.classList.remove('sel');});
+    b.classList.add('sel');ci=+b.getAttribute('data-i');erase=false;
+    document.getElementById('er').style.borderColor='var(--bbd)';
+  };
+});
+document.getElementById('th').onclick=function(){
+  wi=(wi+1)%3; wid=WIDS[wi];
+  this.textContent='Pen '+['S','M','L'][wi];
+};
+document.getElementById('hd').onclick=function(){
+  DPRCAP=(DPRCAP===1.5)?1:1.5;
+  this.textContent=(DPRCAP===1.5)?'HD':'Fast';
+  fit();
+};
+document.getElementById('er').onclick=function(){
+  erase=!erase;this.style.borderColor=erase?'var(--o)':'var(--bbd)';};
+document.getElementById('cl').onclick=function(){strokes[P]=[];redraw();};
+document.getElementById('hp').onclick=function(){
+  document.getElementById('hint').classList.toggle('hide');};
+function isStandalone(){
+  return window.navigator.standalone===true ||
+         (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+}
+function setTheme(t){
+  theme=t;
+  document.body.classList.toggle('light', t==='light');
+  document.getElementById('tm').textContent = (t==='dark')?'Light':'Dark';
+  var sw=document.querySelectorAll('.pen');
+  for(var i=0;i<sw.length;i++) sw[i].style.background=PAL[t][i];
+  var tc=document.querySelector('meta[name="theme-color"]');
+  if(tc)tc.setAttribute('content', t==='light'?'#F2F0EA':'#0D0F10');
+  try{localStorage.setItem('m2255theme',t);}catch(e){}
+  redraw();
+}
+document.getElementById('tm').onclick=function(){ setTheme(theme==='dark'?'light':'dark'); };
+document.getElementById('fs').onclick=function(){
+  var d=document.documentElement;
+  var req=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+    return;
+  }
+  if(req){ try{ req.call(d); return; }catch(err){} }
+  if(isStandalone()){ alert('Already running full screen.'); return; }
+  alert('For true full screen on iPad:\n\n'+
+        '1. Tap the Share button in Safari\n'+
+        '2. Choose "Add to Home Screen"\n'+
+        '3. Launch it from the home-screen icon\n\n'+
+        'It then opens with no address bar and no toolbars.');
+};
+if(isStandalone()){ document.getElementById('fs').textContent='FS'; }
+
+// ---- clock ----
+var t0=null,tick=null;
+function fmt(s){var m=Math.floor(s/60);return (m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+function startClk(){
+  if(tick)return;t0=Date.now();
+  tick=setInterval(function(){
+    var s=Math.floor((Date.now()-t0)/1000);
+    var el=document.getElementById('clk');
+    el.textContent=fmt(s);el.classList.toggle('over',s>55*60);
+  },1000);
+}
+
+// ---- keys ----
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+  else if(k==='ArrowDown'){e.preventDefault();pgDn();}
+  else if(k==='ArrowUp'){e.preventDefault();pgUp();}
+  else if(k>='1'&&k<='5'){document.querySelectorAll('.pen')[+k-1].click();}
+  else if(k==='e'||k==='E'){document.getElementById('er').click();}
+  else if(k==='c'||k==='C'){document.getElementById('cl').click();}
+  else if(k==='f'||k==='F'){document.getElementById('fs').click();}
+  else if(k==='t'||k==='T'){document.getElementById('bar').classList.toggle('hide');document.getElementById('topnav').classList.toggle('hide');}
+  else if(k==='g'||k==='G'){document.body.classList.toggle('guides');}
+  else if(k==='d'||k==='D'){document.getElementById('tm').click();}
+  else if(k==='r'||k==='R'){t0=Date.now();}
+  else if(k==='?'||k==='h'){document.getElementById('hp').click();}
+  if(k!=='?'&&k!=='h')startClk();
+});
+document.getElementById('hint').addEventListener('click',function(){
+  this.classList.add('hide');startClk();});
+
+// ---- auto-hiding chrome ----
+var chromeT=null;
+function showChrome(){
+  document.getElementById('bar').classList.remove('hide');
+  document.getElementById('topnav').classList.remove('hide');
+  clearTimeout(chromeT);
+  chromeT=setTimeout(hideChrome,3500);
+}
+function hideChrome(){
+  document.getElementById('bar').classList.add('hide');
+  document.getElementById('topnav').classList.add('hide');
+}
+document.getElementById('edge').addEventListener('pointerdown',function(e){
+  e.stopPropagation(); showChrome();
+});
+document.getElementById('bar').addEventListener('pointerdown',showChrome);
+document.getElementById('topnav').addEventListener('pointerdown',showChrome);
+showChrome();
+
+addEventListener('resize',function(){fit();syncRect();});
+addEventListener('orientationchange',function(){setTimeout(function(){fit();syncRect();},250);});
+addEventListener('scroll',syncRect,true);
+try{var sv=localStorage.getItem('m2255theme');}catch(e){}
+setTheme(sv==='light'?'light':'dark');
+fit();show();
+})();
+</script>
+
+</body>
+</html>
