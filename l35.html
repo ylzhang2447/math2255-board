@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2255 L2">
+<meta name="theme-color" content="#0D0F10">
+<title>Math 2255 - Lecture 2 Board</title>
+<style>
+:root{
+  --bd:#0D0F10; --gr:#1B1F21;
+  --w:#F0EFE8; --y:#E3E34B; --c:#45CFC2; --m:#E85CD2; --o:#F09A42;
+  --dm:#7C8A8E; --wash-w:rgba(240,239,232,.07); --wash-o:rgba(240,154,66,.10);
+  --chrome:rgba(13,15,16,.86); --line:#23282A; --bfg:#9DACB1; --bbd:#2E3538;
+  --act:#1C2224; --sel:#8FA0A5; --kbd:#1E2426; --kbdb:#333B3E; --kbdf:#C3CFD2;
+  --solid:#12171A;
+  --fm:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --fu:system-ui,-apple-system,"PingFang SC",sans-serif;
+}
+body.light{--bd:#FBFAF7; --gr:#E7E4DC;
+  --w:#16181B; --y:#8F6A05; --c:#0E7A70; --m:#A0198A; --o:#B4530A;
+  --dm:#6E787E; --wash-w:rgba(20,24,28,.05); --wash-o:rgba(180,83,10,.09);
+  --chrome:rgba(251,250,247,.92); --line:#DBD6CB; --bfg:#4A5459; --bbd:#CAC4B9;
+  --act:#EDE9E1; --sel:#5A6469; --kbd:#EFEBE3; --kbdb:#D2CCC2; --kbdf:#39434A;
+  --solid:#F2F0EA;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bd);touch-action:none;
+  overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#app{position:relative;width:100%;height:100dvh;height:100svh;min-height:480px;overflow:hidden;background:var(--bd);
+  background-image:linear-gradient(var(--gr) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gr) 1px,transparent 1px);
+  background-size:32px 32px;color:var(--w);font-family:var(--fm)}
+#stage{position:absolute;inset:0;padding:3.0vh 4vw 60px;overflow:hidden}
+.pg{display:none;height:100%}
+.pg.on{display:block}
+[data-s]{opacity:0;transition:opacity .16s ease}
+[data-s].vis{opacity:1}
+[data-until].gone{display:none}
+.pg.rv .h{font-size:clamp(1.3rem,min(3.8vw,5.60vh),2.9rem)}
+.pg.rv .lb{font-size:clamp(1rem,min(2.5vw,3.68vh),1.9rem);margin:.62em 0 .12em}
+.pg.rv .l{font-size:clamp(1rem,min(2.5vw,3.68vh),1.95rem);line-height:1.6;margin:0 0 .1em 1.0em}
+.pg.rv .e{font-size:clamp(1.05rem,min(2.7vw,4.00vh),2.1rem);margin-left:1.0em}
+
+.h{font-size:clamp(1.2rem,min(3.4vw,5.00vh),2.6rem);color:var(--y);display:table;
+  border-bottom:.09em solid var(--y);padding-bottom:.08em;margin:0 0 .55em}
+.lb{font-size:clamp(.88rem,min(2.1vw,3.09vh),1.6rem);color:var(--y);display:table;
+  border-bottom:.07em solid var(--y);padding-bottom:.06em;margin:.65em 0 .32em}
+.l{font-size:clamp(.88rem,min(2.1vw,3.09vh),1.62rem);line-height:1.72;margin:0 0 .1em}
+.e{font-size:clamp(1rem,min(2.5vw,3.68vh),1.95rem);line-height:1.95;margin:.3em 0 .3em 1.1em}
+.e.t{margin-top:.16em;margin-bottom:.16em}
+.a{font-size:clamp(.8rem,min(1.8vw,2.65vh),1.4rem);color:var(--m);margin:.12em 0 .3em 2em}
+.i{margin-left:1.5em}
+.n{color:var(--m)} .g{color:var(--c)} .v{color:var(--o)}
+.d{color:var(--dm)}
+.bx{display:inline-block;border:.09em solid var(--o);color:var(--o);
+  background:var(--wash-o);border-radius:.16em;padding:.2em .6em}
+.bw{display:inline-block;border:.09em solid var(--w);color:var(--w);
+  background:var(--wash-w);border-radius:.16em;padding:.2em .6em}
+sup,sub{line-height:0;font-size:.68em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+  line-height:1.18;font-size:.86em;margin:0 .14em}
+.fr>span{padding:0 .28em;display:block}
+.fr>span:first-child{border-bottom:.06em solid currentColor;padding-bottom:.1em}
+.fr>span:last-child{padding-top:.12em}
+ol.st{margin:.25em 0 .25em 1.1em;padding-left:1.1em;font-size:clamp(.88rem,min(2.1vw,3.09vh),1.6rem);line-height:1.65}
+table{border-collapse:collapse;margin:.4em 0 .4em 1.1em;font-size:clamp(.85rem,min(2vw,2.94vh),1.5rem);line-height:2}
+td,th{padding:.16em 1.4em .16em 0;text-align:left;font-weight:400}
+th{color:var(--y);font-size:.82em}
+.cols{display:flex;gap:5vw;align-items:flex-start}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4vw;align-items:start;margin:.15em 0 0 .2em}
+.two>div>*:first-child{margin-top:0}
+.two .e{margin:.12em 0 .12em .2em;line-height:1.6}
+.two .l{margin:.1em 0 .1em .2em}
+.two .lb{margin:.5em 0 .14em}
+.two .a{margin:.1em 0 .2em 1em}
+.split{display:flex;gap:1.4vw;align-items:flex-start;margin:.2em 0 0 .4em}
+.split>.sl{flex:0 0 auto}
+.split>.sr{flex:1 1 auto;min-width:0;display:flex;justify-content:center;align-items:flex-start}
+.split .e{margin:.05em 0 .05em .2em;line-height:1.45}
+.split .sl .e{font-size:clamp(.85rem,min(2.1vw,3.02vh),1.65rem)}
+svg.df.sp{width:auto;height:51vh;max-width:100%;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:2vw;row-gap:0;margin:.2em 0 .2em 1.1em}
+.g2 .e{margin-left:0;line-height:1.62}
+svg.df{display:block;width:100%;max-width:min(76vw,104vh);height:auto;margin:.5vh 0 .5vh 1vw}
+svg.df.ax{width:auto;height:45vh;max-width:96%;margin:.3vh 0 .3vh 1.6vw}
+svg.df.fx{width:auto;height:46vh;max-width:97%;margin:.3vh 0 .3vh 1.2vw}
+.hw{min-height:1.2em}
+body.guides .hw{outline:1px dashed rgba(69,207,194,.32);border-radius:4px}
+
+#wet{position:absolute;inset:0;pointer-events:none;z-index:6;transform:translateZ(0)}
+#ink{position:absolute;inset:0;touch-action:none;z-index:5;
+  transform:translateZ(0)}
+#topnav{position:absolute;top:0;right:0;z-index:12;display:flex;gap:6px;align-items:center;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--solid);border-radius:0 0 0 10px;
+  font-family:var(--fu);font-size:13px;color:var(--bfg)}
+#topnav.hide{opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;right:0;bottom:0;z-index:9;display:flex;gap:.5vw;
+  align-items:center;padding:.7vh 1.2vw;padding-bottom:calc(.7vh + env(safe-area-inset-bottom));background:var(--solid);
+  border-top:1px solid var(--line);font-family:var(--fu);font-size:13px;color:var(--dm);
+  transition:opacity .3s}
+#bar.hide{opacity:0;pointer-events:none}
+#bar,#topnav{transition:opacity .25s}
+#edge{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:8}
+.pen{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;flex:none}
+.pen.sel{border-color:var(--sel);transform:scale(1.12)}
+.btn{padding:5px 11px;border:1px solid var(--bbd);border-radius:5px;background:transparent;
+  color:var(--bfg);font-family:var(--fu);font-size:12px;cursor:pointer}
+.btn:active{background:var(--act)}
+.sp{flex:1}
+.btn.nav{font-size:19px;padding:3px 20px;line-height:1.05;min-width:62px}
+#pos{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#clk{font-variant-numeric:tabular-nums;font-size:15px;color:var(--w)}
+#clk.over{color:var(--o)}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;
+  font-family:var(--fu);font-size:15px;line-height:2;color:var(--bfg);text-align:center;
+  background:var(--chrome);border:1px solid var(--bbd);border-radius:10px;padding:26px 34px}
+#hint.hide{display:none}
+#hint b{color:var(--w)}
+kbd{font-family:var(--fu);background:var(--kbd);border:1px solid var(--kbdb);border-radius:4px;
+  padding:1px 6px;color:var(--kbdf);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="app">
+<div id="topnav">
+  <button class="btn nav" id="prev2">&#9664;</button>
+  <span id="pos2">1 / 20</span>
+  <button class="btn nav" id="next2">&#9654;</button>
+</div>
+<div id="stage">
+
+<div class="pg on" data-n="1">
+  <p class="h" data-s="0">Monday&rsquo;s method, and today</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">The method at <i>x</i><sub>0</sub> = 0</p>
+      <p class="e t" data-s="1"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup>; plug in; shift every series to <i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="2">same starting <i>n</i>; every coefficient = 0</p>
+      <p class="e t" data-s="3">the <span class="g">recurrence</span> gives the coefficients; <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub> are free</p>
+    </div>
+    <div>
+      <p class="lb" data-s="4">Today: recurrence relations</p>
+      <p class="e t" data-s="4">how to read a recurrence</p>
+      <p class="e t" data-s="5">a formula for <i>a</i><sub><i>n</i></sub></p>
+      <p class="e t" data-s="6">initial values</p>
+      <p class="e t" data-s="7">when the series stops</p>
+      <p class="e t" data-s="8">a series around <i>x</i><sub>0</sub> &ne; 0</p>
+      <p class="a" data-s="9">&#8627; first, how to read one.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="2">
+  <p class="h" data-s="0">How to read a recurrence</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Three questions</p>
+      <p class="e t" data-s="1"><span class="g">1. Gap:</span> how far apart are the indices?</p>
+      <p class="e t" data-s="2"><span class="g">2. Free:</span> which coefficients does the recurrence never give?</p>
+      <p class="e t" data-s="3"><span class="g">3. Forced:</span> which coefficients come from a separate equation, like the constant term?</p>
+    </div>
+    <div>
+      <p class="lb" data-s="4">Monday, Airy: <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i>&minus;1</sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>,&nbsp; <i>n</i> &ge; 1</p>
+      <p class="e t" data-s="4">gap 3: <i>a</i><sub>3</sub> from <i>a</i><sub>0</sub>, <i>a</i><sub>4</sub> from <i>a</i><sub>1</sub>, <i>a</i><sub>5</sub> from <i>a</i><sub>2</sub></p>
+      <p class="e t" data-s="5">free: <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub></p>
+      <p class="e t" data-s="6">forced: 2<i>a</i><sub>2</sub> = 0, so <i>a</i><sub>2</sub> = 0 and <i>a</i><sub>5</sub> = <i>a</i><sub>8</sub> = &hellip; = 0</p>
+      <p class="l" data-s="7">A second order equation always leaves two free coefficients: <i>a</i><sub>0</sub> = <i>y</i>(<i>x</i><sub>0</sub>) and <i>a</i><sub>1</sub> = <i>y</i>&#8242;(<i>x</i><sub>0</sub>).</p>
+      <p class="a" data-s="8">&#8627; call it out.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="3">
+  <p class="h" data-s="0">Call it out &mdash; read the recurrence</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>a</i><sub><i>n</i>+2</sub> = &minus;<span class="fr"><span><i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>,&nbsp; <i>n</i> &ge; 0</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; <i>a</i><sub><i>n</i>+1</sub> = <span class="fr"><span>3<i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 1</span></span>,&nbsp; <i>n</i> &ge; 0</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <i>a</i><sub><i>n</i>+3</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 3)(<i>n</i> + 2)</span></span>,&nbsp; <i>a</i><sub>2</sub> = 0</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span>(<i>n</i> &minus; 4)<i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span></p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub> + <i>a</i><sub><i>n</i>&minus;1</sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>,&nbsp; <i>n</i> &ge; 1</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; gap 2: even ones from <i>a</i><sub>0</sub>, odd ones from <i>a</i><sub>1</sub></p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; gap 1: everything from <i>a</i><sub>0</sub>&nbsp; <span class="d">first order</span></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; gap 3: <i>a</i><sub>2</sub> = 0 forces <i>a</i><sub>5</sub> = <i>a</i><sub>8</sub> = &hellip; = 0</p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <i>a</i><sub>6</sub> = 0, so <i>a</i><sub>8</sub>, <i>a</i><sub>10</sub>, &hellip; = 0: the even part stops</p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; two coefficients on the right: compute one by one</p>
+      <p class="a" data-s="7">&#8627; we meet each kind today.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="4">
+  <p class="h" data-s="0">Example 1 &mdash; <i>y</i>&#8243; &minus; <i>xy</i>&#8242; &minus; <i>y</i> = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>y</i>&#8243; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="2"><i>x</i><i>y</i>&#8242; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=1</span></span><i>n</i><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>n</i><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="l" data-s="3">The <i>n</i> = 0 term of the last sum is 0&middot;<i>a</i><sub>0</sub> = 0, so it may start at 0. No term needs to be split off.</p>
+      <p class="e t" data-s="4"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup></p>
+    </div>
+    <div>
+      <p class="e t" data-s="5"><span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>[(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub> &minus; <i>n</i><i>a</i><sub><i>n</i></sub> &minus; <i>a</i><sub><i>n</i></sub>]<i>x</i><sup><i>n</i></sup> = 0</p>
+      <p class="e t" data-s="6">(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub> = (<i>n</i> + 1)<i>a</i><sub><i>n</i></sub></p>
+      <p class="l" data-s="7"><i>n</i> + 1 is never 0 here, so we may divide by it.</p>
+      <p class="e" data-s="8"><span class="bx"><i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 2</span></span>,&nbsp; <i>n</i> &ge; 0</span></p>
+      <p class="a" data-s="9">&#8627; gap 2: two families. The coefficients are next.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="5">
+  <p class="h" data-s="0">Example 1 &mdash; a formula for <i>a</i><sub><i>n</i></sub></p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Even: start from <i>a</i><sub>0</sub></p>
+      <p class="e t" data-s="1"><i>a</i><sub>2</sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2</span></span></p>
+      <p class="e t" data-s="2"><i>a</i><sub>4</sub> = <span class="fr"><span><i>a</i><sub>2</sub></span><span>4</span></span> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2&middot;4</span></span></p>
+      <p class="e t" data-s="3"><i>a</i><sub>6</sub> = <span class="fr"><span><i>a</i><sub>4</sub></span><span>6</span></span> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2&middot;4&middot;6</span></span></p>
+      <p class="e t" data-s="4">2&middot;4&middot;6&#8943;(2<i>k</i>) = 2<sup><i>k</i></sup><i>k</i>!&nbsp; <span class="d">one 2 from each factor</span></p>
+      <p class="e" data-s="5"><span class="bx"><i>a</i><sub>2<i>k</i></sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2<sup><i>k</i></sup><i>k</i>!</span></span></span></p>
+    </div>
+    <div>
+      <p class="lb" data-s="6">Odd: start from <i>a</i><sub>1</sub></p>
+      <p class="e t" data-s="6"><i>a</i><sub>3</sub> = <span class="fr"><span><i>a</i><sub>1</sub></span><span>3</span></span>,&nbsp; <i>a</i><sub>5</sub> = <span class="fr"><span><i>a</i><sub>1</sub></span><span>3&middot;5</span></span>,&nbsp; <i>a</i><sub>7</sub> = <span class="fr"><span><i>a</i><sub>1</sub></span><span>3&middot;5&middot;7</span></span></p>
+      <p class="e" data-s="7"><span class="bx"><i>a</i><sub>2<i>k</i>+1</sub> = <span class="fr"><span><i>a</i><sub>1</sub></span><span>1&middot;3&middot;5&#8943;(2<i>k</i> + 1)</span></span></span></p>
+      <p class="l" data-s="8">A product of odd numbers has no short name that we need. Leaving it as a product is fine.</p>
+      <p class="a" data-s="9">&#8627; next: we recognize the even series.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="6">
+  <p class="h" data-s="0">Example 1 &mdash; the two solutions</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>y</i><sub>1</sub> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>k</i>=0</span></span><span class="fr"><span><i>x</i><sup>2<i>k</i></sup></span><span>2<sup><i>k</i></sup><i>k</i>!</span></span> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>k</i>=0</span></span><span class="fr"><span>(<i>x</i><sup>2</sup>/2)<sup><i>k</i></sup></span><span><i>k</i>!</span></span></p>
+      <p class="l" data-s="2">Compare <b>e</b><sup><i>u</i></sup> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>k</i>=0</span></span><span class="fr"><span><i>u</i><sup><i>k</i></sup></span><span><i>k</i>!</span></span>. Here <i>u</i> = <i>x</i><sup>2</sup>/2.</p>
+      <p class="e" data-s="3"><span class="bx"><i>y</i><sub>1</sub> = <b>e</b><sup><i>x</i><sup>2</sup>/2</sup></span></p>
+      <p class="e t" data-s="4"><i>y</i><sub>2</sub> = <i>x</i> + <span class="fr"><span><i>x</i><sup>3</sup></span><span>3</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>15</span></span> + <span class="fr"><span><i>x</i><sup>7</sup></span><span>105</span></span> + &hellip;</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">Check <b>e</b><sup><i>x</i><sup>2</sup>/2</sup></p>
+      <p class="e t" data-s="5"><i>y</i>&#8242; = <i>x</i><b>e</b><sup><i>x</i><sup>2</sup>/2</sup>,&nbsp; <i>y</i>&#8243; = (1 + <i>x</i><sup>2</sup>)<b>e</b><sup><i>x</i><sup>2</sup>/2</sup></p>
+      <p class="e t" data-s="6"><i>y</i>&#8243; &minus; <i>x</i><i>y</i>&#8242; &minus; <i>y</i> = (1 + <i>x</i><sup>2</sup> &minus; <i>x</i><sup>2</sup> &minus; 1)<b>e</b><sup><i>x</i><sup>2</sup>/2</sup> = 0&nbsp; &#10003;</p>
+      <p class="e" data-s="7"><span class="bx"><i>y</i> = <i>a</i><sub>0</sub><b>e</b><sup><i>x</i><sup>2</sup>/2</sup> + <i>a</i><sub>1</sub>(<i>x</i> + <span class="fr"><span><i>x</i><sup>3</sup></span><span>3</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>15</span></span> + &hellip;)</span></p>
+      <p class="l" data-s="8">Sometimes we recognize a series. Usually, as for <i>y</i><sub>2</sub>, we do not, and the series is the answer.</p>
+      <p class="a" data-s="9">&#8627; the picture.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="7">
+  <p class="h" data-s="0">Example 1 &mdash; the partial sums of <i>y</i><sub>1</sub></p>
+  <div class="split">
+    <div class="sl" style="flex:0 0 45%">
+      <p class="e t" data-s="1"><b>e</b><sup><i>x</i><sup>2</sup>/2</sup>&nbsp; <span class="d">(solid)</span></p>
+      <p class="e t" data-s="2"><span class="v">two terms</span>: 1 + <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span></p>
+      <p class="e t" data-s="3"><span class="n">three terms</span>: + <span class="fr"><span><i>x</i><sup>4</sup></span><span>8</span></span></p>
+      <p class="e t" data-s="4"><span style="color:var(--y)">four terms</span>: + <span class="fr"><span><i>x</i><sup>6</sup></span><span>48</span></span></p>
+      <p class="l" data-s="5">Every term is positive, so each partial sum stays below the curve, and each new term brings it closer.</p>
+      <p class="a" data-s="6">&#8627; your turn: find the pattern.</p>
+    </div>
+    <div class="sr"><svg class="df sp" viewBox="-58 -34 720 424" preserveAspectRatio="xMidYMid meet"><g data-s="1"><g stroke="var(--dm)" stroke-width="1.2"><line x1="0" y1="350" x2="644" y2="350"/><line x1="0" y1="350" x2="0" y2="-8"/><line x1="-7" y1="329.4" x2="0" y2="329.4"/><line x1="-7" y1="247.1" x2="0" y2="247.1"/><line x1="-7" y1="164.7" x2="0" y2="164.7"/><line x1="-7" y1="82.4" x2="0" y2="82.4"/><line x1="-7" y1="0" x2="0" y2="0"/><line x1="28.2" y1="350" x2="28.2" y2="357"/><line x1="169.1" y1="350" x2="169.1" y2="357"/><line x1="310" y1="350" x2="310" y2="357"/><line x1="450.9" y1="350" x2="450.9" y2="357"/><line x1="591.8" y1="350" x2="591.8" y2="357"/></g><g fill="var(--dm)" font-size="15" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="334.4" text-anchor="end">0</text><text x="-12" y="252.1" text-anchor="end">2</text><text x="-12" y="169.7" text-anchor="end">4</text><text x="-12" y="87.4" text-anchor="end">6</text><text x="-12" y="5" text-anchor="end">8</text><text x="28.2" y="375" text-anchor="middle">−2</text><text x="169.1" y="375" text-anchor="middle">−1</text><text x="310" y="375" text-anchor="middle">0</text><text x="450.9" y="375" text-anchor="middle">1</text><text x="591.8" y="375" text-anchor="middle">2</text></g><g fill="var(--dm)" font-size="17" font-style="italic" font-family="system-ui,-apple-system,sans-serif"><text x="-12" y="-14" text-anchor="end">y</text><text x="650" y="355">x</text></g></g><g data-s="1" stroke="var(--w)" stroke-width="2.1" stroke-linecap="round"></g><polyline data-s="1" fill="none" stroke="var(--c)" stroke-width="2.8" stroke-linejoin="round" points="22.7,0.4 24.8,10.1 26.9,19.4 28.9,28.4 31.0,37.0 33.1,45.4 35.1,53.4 37.2,61.2 39.3,68.6 41.3,75.9 43.4,82.8 45.5,89.6 47.5,96.0 49.6,102.3 51.7,108.4 53.7,114.2 55.8,119.8 57.9,125.3 59.9,130.6 62.0,135.6 64.1,140.6 66.1,145.3 68.2,149.9 70.3,154.4 72.3,158.6 74.4,162.8 76.5,166.8 78.5,170.7 80.6,174.5 82.7,178.1 84.7,181.6 86.8,185.0 88.9,188.3 90.9,191.5 93.0,194.6 95.1,197.6 97.1,200.5 99.2,203.3 101.3,206.1 103.3,208.7 105.4,211.3 107.5,213.7 109.5,216.1 111.6,218.5 113.7,220.7 115.7,222.9 117.8,225.0 119.9,227.1 121.9,229.1 124.0,231.0 126.1,232.9 128.1,234.7 130.2,236.5 132.3,238.2 134.3,239.8 136.4,241.5 138.5,243.0 140.5,244.5 142.6,246.0 144.7,247.5 146.7,248.8 148.8,250.2 150.9,251.5 152.9,252.8 155.0,254.0 157.1,255.2 159.1,256.4 161.2,257.5 163.3,258.6 165.3,259.7 167.4,260.7 169.5,261.7 171.5,262.7 173.6,263.6 175.7,264.5 177.7,265.4 179.8,266.3 181.9,267.2 183.9,268.0 186.0,268.8 188.1,269.5 190.1,270.3 192.2,271.0 194.3,271.7 196.3,272.4 198.4,273.1 200.5,273.7 202.5,274.3 204.6,274.9 206.7,275.5 208.7,276.1 210.8,276.7 212.9,277.2 214.9,277.7 217.0,278.2 219.1,278.7 221.1,279.2 223.2,279.6 225.3,280.1 227.3,280.5 229.4,280.9 231.5,281.3 233.5,281.7 235.6,282.1 237.7,282.4 239.7,282.8 241.8,283.1 243.9,283.4 245.9,283.8 248.0,284.1 250.1,284.3 252.1,284.6 254.2,284.9 256.3,285.1 258.3,285.4 260.4,285.6 262.5,285.8 264.5,286.0 266.6,286.2 268.7,286.4 270.7,286.6 272.8,286.8 274.9,286.9 276.9,287.1 279.0,287.2 281.1,287.4 283.1,287.5 285.2,287.6 287.3,287.7 289.3,287.8 291.4,287.9 293.5,288.0 295.5,288.0 297.6,288.1 299.7,288.1 301.7,288.2 303.8,288.2 305.9,288.2 307.9,288.2 310.0,288.2 312.1,288.2 314.1,288.2 316.2,288.2 318.3,288.2 320.3,288.1 322.4,288.1 324.5,288.0 326.5,288.0 328.6,287.9 330.7,287.8 332.7,287.7 334.8,287.6 336.9,287.5 338.9,287.4 341.0,287.2 343.1,287.1 345.1,286.9 347.2,286.8 349.3,286.6 351.3,286.4 353.4,286.2 355.5,286.0 357.5,285.8 359.6,285.6 361.7,285.4 363.7,285.1 365.8,284.9 367.9,284.6 369.9,284.3 372.0,284.1 374.1,283.8 376.1,283.4 378.2,283.1 380.3,282.8 382.3,282.4 384.4,282.1 386.5,281.7 388.5,281.3 390.6,280.9 392.7,280.5 394.7,280.1 396.8,279.6 398.9,279.2 400.9,278.7 403.0,278.2 405.1,277.7 407.1,277.2 409.2,276.7 411.3,276.1 413.3,275.5 415.4,274.9 417.5,274.3 419.5,273.7 421.6,273.1 423.7,272.4 425.7,271.7 427.8,271.0 429.9,270.3 431.9,269.5 434.0,268.8 436.1,268.0 438.1,267.2 440.2,266.3 442.3,265.4 444.3,264.5 446.4,263.6 448.5,262.7 450.5,261.7 452.6,260.7 454.7,259.7 456.7,258.6 458.8,257.5 460.9,256.4 462.9,255.2 465.0,254.0 467.1,252.8 469.1,251.5 471.2,250.2 473.3,248.8 475.3,247.5 477.4,246.0 479.5,244.5 481.5,243.0 483.6,241.5 485.7,239.8 487.7,238.2 489.8,236.5 491.9,234.7 493.9,232.9 496.0,231.0 498.1,229.1 500.1,227.1 502.2,225.0 504.3,222.9 506.3,220.7 508.4,218.5 510.5,216.1 512.5,213.7 514.6,211.3 516.7,208.7 518.7,206.1 520.8,203.3 522.9,200.5 524.9,197.6 527.0,194.6 529.1,191.5 531.1,188.3 533.2,185.0 535.3,181.6 537.3,178.1 539.4,174.5 541.5,170.7 543.5,166.8 545.6,162.8 547.7,158.6 549.7,154.4 551.8,149.9 553.9,145.3 555.9,140.6 558.0,135.6 560.1,130.6 562.1,125.3 564.2,119.8 566.3,114.2 568.3,108.4 570.4,102.3 572.5,96.0 574.5,89.6 576.6,82.8 578.7,75.9 580.7,68.6 582.8,61.2 584.9,53.4 586.9,45.4 589.0,37.0 591.1,28.4 593.1,19.4 595.2,10.1 597.3,0.4"/><polyline data-s="2" fill="none" stroke="var(--o)" stroke-width="1.8" stroke-dasharray="7 6" stroke-linejoin="round" points="0.0,188.6 3.1,190.6 6.2,192.5 9.3,194.5 12.4,196.4 15.5,198.3 18.6,200.2 21.7,202.1 24.8,203.9 27.9,205.7 31.0,207.5 34.1,209.3 37.2,211.1 40.3,212.8 43.4,214.5 46.5,216.2 49.6,217.9 52.7,219.6 55.8,221.2 58.9,222.9 62.0,224.5 65.1,226.0 68.2,227.6 71.3,229.2 74.4,230.7 77.5,232.2 80.6,233.7 83.7,235.1 86.8,236.6 89.9,238.0 93.0,239.4 96.1,240.8 99.2,242.2 102.3,243.5 105.4,244.8 108.5,246.1 111.6,247.4 114.7,248.7 117.8,249.9 120.9,251.2 124.0,252.4 127.1,253.5 130.2,254.7 133.3,255.9 136.4,257.0 139.5,258.1 142.6,259.2 145.7,260.2 148.8,261.3 151.9,262.3 155.0,263.3 158.1,264.3 161.2,265.3 164.3,266.2 167.4,267.1 170.5,268.1 173.6,268.9 176.7,269.8 179.8,270.7 182.9,271.5 186.0,272.3 189.1,273.1 192.2,273.8 195.3,274.6 198.4,275.3 201.5,276.0 204.6,276.7 207.7,277.4 210.8,278.0 213.9,278.7 217.0,279.3 220.1,279.9 223.2,280.4 226.3,281.0 229.4,281.5 232.5,282.0 235.6,282.5 238.7,283.0 241.8,283.4 244.9,283.8 248.0,284.2 251.1,284.6 254.2,285.0 257.3,285.4 260.4,285.7 263.5,286.0 266.6,286.3 269.7,286.6 272.8,286.8 275.9,287.0 279.0,287.2 282.1,287.4 285.2,287.6 288.3,287.7 291.4,287.9 294.5,288.0 297.6,288.1 300.7,288.1 303.8,288.2 306.9,288.2 310.0,288.2 313.1,288.2 316.2,288.2 319.3,288.1 322.4,288.1 325.5,288.0 328.6,287.9 331.7,287.7 334.8,287.6 337.9,287.4 341.0,287.2 344.1,287.0 347.2,286.8 350.3,286.6 353.4,286.3 356.5,286.0 359.6,285.7 362.7,285.4 365.8,285.0 368.9,284.6 372.0,284.2 375.1,283.8 378.2,283.4 381.3,283.0 384.4,282.5 387.5,282.0 390.6,281.5 393.7,281.0 396.8,280.4 399.9,279.9 403.0,279.3 406.1,278.7 409.2,278.0 412.3,277.4 415.4,276.7 418.5,276.0 421.6,275.3 424.7,274.6 427.8,273.8 430.9,273.1 434.0,272.3 437.1,271.5 440.2,270.7 443.3,269.8 446.4,268.9 449.5,268.1 452.6,267.1 455.7,266.2 458.8,265.3 461.9,264.3 465.0,263.3 468.1,262.3 471.2,261.3 474.3,260.2 477.4,259.2 480.5,258.1 483.6,257.0 486.7,255.9 489.8,254.7 492.9,253.5 496.0,252.4 499.1,251.2 502.2,249.9 505.3,248.7 508.4,247.4 511.5,246.1 514.6,244.8 517.7,243.5 520.8,242.2 523.9,240.8 527.0,239.4 530.1,238.0 533.2,236.6 536.3,235.1 539.4,233.7 542.5,232.2 545.6,230.7 548.7,229.2 551.8,227.6 554.9,226.0 558.0,224.5 561.1,222.9 564.2,221.2 567.3,219.6 570.4,217.9 573.5,216.2 576.6,214.5 579.7,212.8 582.8,211.1 585.9,209.3 589.0,207.5 592.1,205.7 595.2,203.9 598.3,202.1 601.4,200.2 604.5,198.3 607.6,196.4 610.7,194.5 613.8,192.5 616.9,190.6 620.0,188.6"/><polyline data-s="3" fill="none" stroke="var(--m)" stroke-width="1.8" stroke-dasharray="7 6" stroke-linejoin="round" points="0.0,68.0 3.1,74.7 6.2,81.3 9.3,87.7 12.4,94.0 15.5,100.1 18.6,106.0 21.7,111.9 24.8,117.5 27.9,123.0 31.0,128.4 34.1,133.7 37.2,138.8 40.3,143.7 43.4,148.6 46.5,153.3 49.6,157.9 52.7,162.4 55.8,166.7 58.9,171.0 62.0,175.1 65.1,179.1 68.2,183.0 71.3,186.8 74.4,190.5 77.5,194.0 80.6,197.5 83.7,200.9 86.8,204.2 89.9,207.4 93.0,210.5 96.1,213.5 99.2,216.4 102.3,219.2 105.4,222.0 108.5,224.6 111.6,227.2 114.7,229.7 117.8,232.1 120.9,234.5 124.0,236.7 127.1,238.9 130.2,241.1 133.3,243.1 136.4,245.1 139.5,247.1 142.6,248.9 145.7,250.7 148.8,252.5 151.9,254.2 155.0,255.8 158.1,257.4 161.2,258.9 164.3,260.3 167.4,261.8 170.5,263.1 173.6,264.4 176.7,265.7 179.8,266.9 182.9,268.1 186.0,269.2 189.1,270.3 192.2,271.3 195.3,272.3 198.4,273.3 201.5,274.2 204.6,275.1 207.7,276.0 210.8,276.8 213.9,277.5 217.0,278.3 220.1,279.0 223.2,279.7 226.3,280.3 229.4,280.9 232.5,281.5 235.6,282.1 238.7,282.6 241.8,283.1 244.9,283.6 248.0,284.1 251.1,284.5 254.2,284.9 257.3,285.3 260.4,285.6 263.5,285.9 266.6,286.2 269.7,286.5 272.8,286.8 275.9,287.0 279.0,287.2 282.1,287.4 285.2,287.6 288.3,287.7 291.4,287.9 294.5,288.0 297.6,288.1 300.7,288.1 303.8,288.2 306.9,288.2 310.0,288.2 313.1,288.2 316.2,288.2 319.3,288.1 322.4,288.1 325.5,288.0 328.6,287.9 331.7,287.7 334.8,287.6 337.9,287.4 341.0,287.2 344.1,287.0 347.2,286.8 350.3,286.5 353.4,286.2 356.5,285.9 359.6,285.6 362.7,285.3 365.8,284.9 368.9,284.5 372.0,284.1 375.1,283.6 378.2,283.1 381.3,282.6 384.4,282.1 387.5,281.5 390.6,280.9 393.7,280.3 396.8,279.7 399.9,279.0 403.0,278.3 406.1,277.5 409.2,276.8 412.3,276.0 415.4,275.1 418.5,274.2 421.6,273.3 424.7,272.3 427.8,271.3 430.9,270.3 434.0,269.2 437.1,268.1 440.2,266.9 443.3,265.7 446.4,264.4 449.5,263.1 452.6,261.8 455.7,260.3 458.8,258.9 461.9,257.4 465.0,255.8 468.1,254.2 471.2,252.5 474.3,250.7 477.4,248.9 480.5,247.1 483.6,245.1 486.7,243.1 489.8,241.1 492.9,238.9 496.0,236.7 499.1,234.5 502.2,232.1 505.3,229.7 508.4,227.2 511.5,224.6 514.6,222.0 517.7,219.2 520.8,216.4 523.9,213.5 527.0,210.5 530.1,207.4 533.2,204.2 536.3,200.9 539.4,197.5 542.5,194.0 545.6,190.5 548.7,186.8 551.8,183.0 554.9,179.1 558.0,175.1 561.1,171.0 564.2,166.7 567.3,162.4 570.4,157.9 573.5,153.3 576.6,148.6 579.7,143.7 582.8,138.8 585.9,133.7 589.0,128.4 592.1,123.0 595.2,117.5 598.3,111.9 601.4,106.0 604.5,100.1 607.6,94.0 610.7,87.7 613.8,81.3 616.9,74.7 620.0,68.0"/><polyline data-s="4" fill="none" stroke="var(--y)" stroke-width="1.8" stroke-dasharray="7 6" stroke-linejoin="round" points="9.3,6.7 12.4,17.9 15.5,28.6 18.6,39.0 21.7,48.9 24.8,58.5 27.9,67.8 31.0,76.7 34.1,85.3 37.2,93.6 40.3,101.6 43.4,109.2 46.5,116.6 49.6,123.7 52.7,130.6 55.8,137.2 58.9,143.5 62.0,149.6 65.1,155.4 68.2,161.1 71.3,166.5 74.4,171.7 77.5,176.7 80.6,181.5 83.7,186.2 86.8,190.6 89.9,194.9 93.0,199.0 96.1,203.0 99.2,206.8 102.3,210.4 105.4,213.9 108.5,217.3 111.6,220.5 114.7,223.6 117.8,226.6 120.9,229.5 124.0,232.2 127.1,234.8 130.2,237.4 133.3,239.8 136.4,242.1 139.5,244.4 142.6,246.5 145.7,248.6 148.8,250.6 151.9,252.4 155.0,254.3 158.1,256.0 161.2,257.7 164.3,259.3 167.4,260.8 170.5,262.3 173.6,263.7 176.7,265.1 179.8,266.4 182.9,267.6 186.0,268.8 189.1,269.9 192.2,271.0 195.3,272.1 198.4,273.1 201.5,274.0 204.6,275.0 207.7,275.8 210.8,276.7 213.9,277.5 217.0,278.2 220.1,278.9 223.2,279.6 226.3,280.3 229.4,280.9 232.5,281.5 235.6,282.1 238.7,282.6 241.8,283.1 244.9,283.6 248.0,284.1 251.1,284.5 254.2,284.9 257.3,285.3 260.4,285.6 263.5,285.9 266.6,286.2 269.7,286.5 272.8,286.8 275.9,287.0 279.0,287.2 282.1,287.4 285.2,287.6 288.3,287.7 291.4,287.9 294.5,288.0 297.6,288.1 300.7,288.1 303.8,288.2 306.9,288.2 310.0,288.2 313.1,288.2 316.2,288.2 319.3,288.1 322.4,288.1 325.5,288.0 328.6,287.9 331.7,287.7 334.8,287.6 337.9,287.4 341.0,287.2 344.1,287.0 347.2,286.8 350.3,286.5 353.4,286.2 356.5,285.9 359.6,285.6 362.7,285.3 365.8,284.9 368.9,284.5 372.0,284.1 375.1,283.6 378.2,283.1 381.3,282.6 384.4,282.1 387.5,281.5 390.6,280.9 393.7,280.3 396.8,279.6 399.9,278.9 403.0,278.2 406.1,277.5 409.2,276.7 412.3,275.8 415.4,275.0 418.5,274.0 421.6,273.1 424.7,272.1 427.8,271.0 430.9,269.9 434.0,268.8 437.1,267.6 440.2,266.4 443.3,265.1 446.4,263.7 449.5,262.3 452.6,260.8 455.7,259.3 458.8,257.7 461.9,256.0 465.0,254.3 468.1,252.4 471.2,250.6 474.3,248.6 477.4,246.5 480.5,244.4 483.6,242.1 486.7,239.8 489.8,237.4 492.9,234.8 496.0,232.2 499.1,229.5 502.2,226.6 505.3,223.6 508.4,220.5 511.5,217.3 514.6,213.9 517.7,210.4 520.8,206.8 523.9,203.0 527.0,199.0 530.1,194.9 533.2,190.6 536.3,186.2 539.4,181.5 542.5,176.7 545.6,171.7 548.7,166.5 551.8,161.1 554.9,155.4 558.0,149.6 561.1,143.5 564.2,137.2 567.3,130.6 570.4,123.7 573.5,116.6 576.6,109.2 579.7,101.6 582.8,93.6 585.9,85.3 589.0,76.7 592.1,67.8 595.2,58.5 598.3,48.9 601.4,39.0 604.5,28.6 607.6,17.9 610.7,6.7"/></svg></div>
+  </div>
+</div>
+
+<div class="pg" data-n="8">
+  <p class="h" data-s="0">Call it out &mdash; find the pattern</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>a</i><sub><i>n</i>+1</sub> = <span class="fr"><span>3<i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 1</span></span>:&nbsp; <i>a</i><sub>3</sub> = ?</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; the same recurrence: <i>a</i><sub><i>n</i></sub> = ?</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; the same recurrence: which function?</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>a</i><sub><i>n</i>+2</sub> = &minus;<span class="fr"><span><i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 2</span></span>:&nbsp; <i>a</i><sub>6</sub> = ?</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; the same recurrence: <i>a</i><sub>2<i>k</i></sub> = ?</p>
+      <p class="e t" data-s="1"><span class="g">f.</span>&nbsp; the same recurrence: the even part is which function?</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; <i>a</i><sub>1</sub> = 3<i>a</i><sub>0</sub>, <i>a</i><sub>2</sub> = <span class="fr"><span>9<i>a</i><sub>0</sub></span><span>2</span></span>, <i>a</i><sub>3</sub> = <span class="fr"><span>9<i>a</i><sub>0</sub></span><span>2</span></span></p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; <span class="fr"><span>3<sup><i>n</i></sup><i>a</i><sub>0</sub></span><span><i>n</i>!</span></span></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <i>a</i><sub>0</sub><b>e</b><sup>3<i>x</i></sup></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; &minus;<span class="fr"><span><i>a</i><sub>0</sub></span><span>2&middot;4&middot;6</span></span> = &minus;<span class="fr"><span><i>a</i><sub>0</sub></span><span>48</span></span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <span class="fr"><span>(&minus;1)<sup><i>k</i></sup><i>a</i><sub>0</sub></span><span>2<sup><i>k</i></sup><i>k</i>!</span></span></p>
+      <p class="e t" data-s="7"><span class="g">f.</span>&nbsp; <i>a</i><sub>0</sub><b>e</b><sup>&minus;<i>x</i><sup>2</sup>/2</sup></p>
+      <p class="a" data-s="8">&#8627; write out three terms, then look at the product in the denominator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="9">
+  <p class="h" data-s="0">Example 2 &mdash; <i>y</i>&#8243; &minus; (1 + <i>x</i>)<i>y</i> = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>y</i>&#8243; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="2"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="e t" data-s="3"><i>xy</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i>+1</sup> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=1</span></span><i>a</i><sub><i>n</i>&minus;1</sub><i>x</i><sup><i>n</i></sup></p>
+      <p class="l" data-s="4">Two series start at 0, one at 1. Take the <i>n</i> = 0 terms of the first two out of their sums.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="5">(2<i>a</i><sub>2</sub> &minus; <i>a</i><sub>0</sub>) + <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=1</span></span>[(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub> &minus; <i>a</i><sub><i>n</i></sub> &minus; <i>a</i><sub><i>n</i>&minus;1</sub>]<i>x</i><sup><i>n</i></sup> = 0</p>
+      <p class="e t" data-s="6">constant term: 2<i>a</i><sub>2</sub> &minus; <i>a</i><sub>0</sub> = 0, so <i>a</i><sub>2</sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2</span></span></p>
+      <p class="e" data-s="7"><span class="bx"><i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub> + <i>a</i><sub><i>n</i>&minus;1</sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>,&nbsp; <i>n</i> &ge; 1</span></p>
+      <p class="l" data-s="8">Two coefficients on the right: there is no simple formula for <i>a</i><sub><i>n</i></sub>. We compute the terms one by one.</p>
+      <p class="a" data-s="9">&#8627; with initial values.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="10">
+  <p class="h" data-s="0">Example 2 &mdash; <i>y</i>(0) = 1, <i>y</i>&#8242;(0) = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>a</i><sub>0</sub> = <i>y</i>(0) = 1,&nbsp; <i>a</i><sub>1</sub> = <i>y</i>&#8242;(0) = 0</p>
+      <p class="e t" data-s="2"><i>a</i><sub>2</sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span></p>
+      <p class="e t" data-s="3"><i>n</i> = 1:&nbsp; <i>a</i><sub>3</sub> = <span class="fr"><span><i>a</i><sub>1</sub> + <i>a</i><sub>0</sub></span><span>3&middot;2</span></span> = <span class="fr"><span>1</span><span>6</span></span></p>
+      <p class="e t" data-s="4"><i>n</i> = 2:&nbsp; <i>a</i><sub>4</sub> = <span class="fr"><span><i>a</i><sub>2</sub> + <i>a</i><sub>1</sub></span><span>4&middot;3</span></span> = <span class="fr"><span>1</span><span>24</span></span></p>
+      <p class="e t" data-s="5"><i>n</i> = 3:&nbsp; <i>a</i><sub>5</sub> = <span class="fr"><span><i>a</i><sub>3</sub> + <i>a</i><sub>2</sub></span><span>5&middot;4</span></span> = <span class="fr"><span>1/6 + 1/2</span><span>20</span></span> = <span class="fr"><span>1</span><span>30</span></span></p>
+    </div>
+    <div>
+      <p class="e" data-s="6"><span class="bx"><i>y</i> = 1 + <span class="fr"><span><i>x</i><sup>2</sup></span><span>2</span></span> + <span class="fr"><span><i>x</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>x</i><sup>4</sup></span><span>24</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>30</span></span> + &hellip;</span></p>
+      <p class="l" data-s="7">Why <i>a</i><sub>0</sub> = <i>y</i>(0): put <i>x</i> = 0, and every term after <i>a</i><sub>0</sub> is 0. Why <i>a</i><sub>1</sub> = <i>y</i>&#8242;(0): the same for <i>y</i>&#8242;.</p>
+      <p class="l" data-s="8"><span class="d">Check: <i>y</i>&#8243;(0) = 2<i>a</i><sub>2</sub> = 1, and (1 + 0)<i>y</i>(0) = 1.</span></p>
+      <p class="a" data-s="9">&#8627; now the other initial values, out loud.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="11">
+  <p class="h" data-s="0">Call it out &mdash; the same equation, <i>y</i>(0) = 0, <i>y</i>&#8242;(0) = 1</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub></p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; <i>a</i><sub>2</sub></p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <i>a</i><sub>3</sub></p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>a</i><sub>4</sub></p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; <i>a</i><sub>5</sub></p>
+      <p class="e t" data-s="1"><span class="g">f.</span>&nbsp; <i>y</i></p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; 0, 1</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; <span class="fr"><span><i>a</i><sub>0</sub></span><span>2</span></span> = 0</p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <span class="fr"><span>1 + 0</span><span>6</span></span> = <span class="fr"><span>1</span><span>6</span></span></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <span class="fr"><span>0 + 1</span><span>12</span></span> = <span class="fr"><span>1</span><span>12</span></span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <span class="fr"><span>1/6 + 0</span><span>20</span></span> = <span class="fr"><span>1</span><span>120</span></span></p>
+      <p class="e t" data-s="7"><span class="g">f.</span>&nbsp; <i>x</i> + <span class="fr"><span><i>x</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>x</i><sup>4</sup></span><span>12</span></span> + <span class="fr"><span><i>x</i><sup>5</sup></span><span>120</span></span> + &hellip;</p>
+      <p class="a" data-s="8">&#8627; keep both series: we use them again in Example 4.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="12">
+  <p class="h" data-s="0">Example 3 &mdash; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 4<i>y</i> = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1">2<i>x</i><i>y</i>&#8242; = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>2<i>n</i><i>a</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup>&nbsp; <span class="d">the <i>n</i> = 0 term is 0</span></p>
+      <p class="e t" data-s="2"><span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span>[(<i>n</i> + 2)(<i>n</i> + 1)<i>a</i><sub><i>n</i>+2</sub> &minus; 2<i>n</i><i>a</i><sub><i>n</i></sub> + 4<i>a</i><sub><i>n</i></sub>]<i>x</i><sup><i>n</i></sup> = 0</p>
+      <p class="e" data-s="3"><span class="bx"><i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span>2(<i>n</i> &minus; 2)<i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span></span></p>
+      <p class="l" data-s="4">Look at the factor <i>n</i> &minus; 2: it is 0 when <i>n</i> = 2.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="5"><i>n</i> = 0:&nbsp; <i>a</i><sub>2</sub> = <span class="fr"><span>2(&minus;2)<i>a</i><sub>0</sub></span><span>2</span></span> = &minus;2<i>a</i><sub>0</sub></p>
+      <p class="e t" data-s="6"><i>n</i> = 2:&nbsp; <i>a</i><sub>4</sub> = <span class="fr"><span>2&middot;0&middot;<i>a</i><sub>2</sub></span><span>12</span></span> = 0, so <i>a</i><sub>6</sub> = <i>a</i><sub>8</sub> = &hellip; = 0</p>
+      <p class="e" data-s="7"><span class="bx"><i>y</i><sub>1</sub> = 1 &minus; 2<i>x</i><sup>2</sup>: a polynomial</span></p>
+      <p class="e t" data-s="8">odd: <i>a</i><sub>3</sub> = &minus;<span class="fr"><span><i>a</i><sub>1</sub></span><span>3</span></span>, <i>a</i><sub>5</sub> = &minus;<span class="fr"><span><i>a</i><sub>1</sub></span><span>30</span></span>, <i>a</i><sub>7</sub> = &minus;<span class="fr"><span><i>a</i><sub>1</sub></span><span>210</span></span>, &hellip; never 0</p>
+      <p class="e t" data-s="9">check <i>y</i><sub>1</sub>: (&minus;4) &minus; 2<i>x</i>(&minus;4<i>x</i>) + 4(1 &minus; 2<i>x</i><sup>2</sup>) = 0&nbsp; &#10003;</p>
+      <p class="a" data-s="10">&#8627; why it stops, in general.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="13">
+  <p class="h" data-s="0">When a recurrence stops</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 2&lambda;<i>y</i> = 0,&nbsp; &lambda; a constant</p>
+      <p class="e t" data-s="2"><i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span>2(<i>n</i> &minus; &lambda;)<i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span></p>
+      <p class="l" data-s="3">If &lambda; is a whole number 0, 1, 2, &hellip;, then <i>a</i><sub>&lambda;+2</sub> = 0, and every later coefficient in that family is 0.</p>
+      <p class="l" data-s="4">That family is a polynomial of degree &lambda;. The other family does not stop.</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">The polynomial solutions</p>
+      <p class="e t" data-s="5">&lambda; = 0:&nbsp; <i>y</i> = 1</p>
+      <p class="e t" data-s="6">&lambda; = 1:&nbsp; <i>y</i> = <i>x</i></p>
+      <p class="e t" data-s="7">&lambda; = 2:&nbsp; <i>y</i> = 1 &minus; 2<i>x</i><sup>2</sup>&nbsp; <span class="d">Example 3</span></p>
+      <p class="l" data-s="8"><span class="d">Up to a constant factor these are the Hermite polynomials. They appear in physics, in the quantum oscillator.</span></p>
+      <p class="a" data-s="9">&#8627; practice it out loud.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="14">
+  <p class="h" data-s="0">Call it out &mdash; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 2&lambda;<i>y</i> = 0</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; = 0</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 2<i>y</i> = 0</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 8<i>y</i> = 0</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 3<i>y</i> = 0</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; &lambda; = 0:&nbsp; <i>y</i> = 1</p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; &lambda; = 1:&nbsp; <i>y</i> = <i>x</i></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; &lambda; = 4:&nbsp; <i>y</i> = 1 &minus; 4<i>x</i><sup>2</sup> + <span class="fr"><span>4</span><span>3</span></span><i>x</i><sup>4</sup></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; &lambda; = <span class="fr"><span>3</span><span>2</span></span>:&nbsp; <span class="n">no polynomial</span>&nbsp; <span class="d"><i>n</i> &minus; 3/2 is never 0</span></p>
+      <p class="a" data-s="6">&#8627; the degree of the polynomial is &lambda;.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="15">
+  <p class="h" data-s="0">Example 4 &mdash; <i>y</i>&#8243; &minus; <i>xy</i> = 0 around <i>x</i><sub>0</sub> = 1</p>
+  <div class="two">
+    <div>
+      <p class="l" data-s="1">The initial values are given at <i>x</i> = 1, so we want powers of <i>x</i> &minus; 1.</p>
+      <p class="e t" data-s="2"><i>y</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em"><span style="font-size:.55em">&infin;</span><span style="font-size:1.3em;line-height:.95">&sum;</span><span style="font-size:.55em"><i>n</i>=0</span></span><i>a</i><sub><i>n</i></sub>(<i>x</i> &minus; 1)<sup><i>n</i></sup>,&nbsp; <i>a</i><sub>0</sub> = <i>y</i>(1),&nbsp; <i>a</i><sub>1</sub> = <i>y</i>&#8242;(1)</p>
+      <p class="e t" data-s="3">let <i>t</i> = <i>x</i> &minus; 1, so <i>x</i> = 1 + <i>t</i></p>
+      <p class="e t" data-s="4"><span class="fr"><span><i>dy</i></span><span><i>dx</i></span></span> = <span class="fr"><span><i>dy</i></span><span><i>dt</i></span></span>,&nbsp; <span class="fr"><span><i>d</i><sup>2</sup><i>y</i></span><span><i>dx</i><sup>2</sup></span></span> = <span class="fr"><span><i>d</i><sup>2</sup><i>y</i></span><span><i>dt</i><sup>2</sup></span></span></p>
+    </div>
+    <div>
+      <p class="e t" data-s="5"><i>y</i>&#8243; &minus; <i>xy</i> = 0&nbsp; becomes&nbsp; <i>y</i>&#8243; &minus; (1 + <i>t</i>)<i>y</i> = 0</p>
+      <p class="l" data-s="6">This is Example 2, with <i>t</i> in place of <i>x</i>.</p>
+      <p class="e" data-s="7"><span class="bx"><i>y</i> = <i>a</i><sub>0</sub>[1 + <span class="fr"><span><i>t</i><sup>2</sup></span><span>2</span></span> + <span class="fr"><span><i>t</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>t</i><sup>4</sup></span><span>24</span></span> + &hellip;] + <i>a</i><sub>1</sub>[<i>t</i> + <span class="fr"><span><i>t</i><sup>3</sup></span><span>6</span></span> + <span class="fr"><span><i>t</i><sup>4</sup></span><span>12</span></span> + &hellip;]</span></p>
+      <p class="l" data-s="8">The <i>a</i><sub>0</sub> part is Example 2; the <i>a</i><sub>1</sub> part is the round we just did.</p>
+      <p class="a" data-s="9">&#8627; put back <i>t</i> = <i>x</i> &minus; 1.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="16">
+  <p class="h" data-s="0">Example 4 &mdash; <i>y</i>(1) = 1, <i>y</i>&#8242;(1) = 1</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><i>y</i> = <i>a</i><sub>0</sub>[1 + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>2</sup></span><span>2</span></span> + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>3</sup></span><span>6</span></span> + &hellip;] + <i>a</i><sub>1</sub>[(<i>x</i> &minus; 1) + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>3</sup></span><span>6</span></span> + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>4</sup></span><span>12</span></span> + &hellip;]</p>
+      <p class="e t" data-s="2"><i>y</i>(1) = 1, <i>y</i>&#8242;(1) = 1:&nbsp; <i>a</i><sub>0</sub> = <i>a</i><sub>1</sub> = 1</p>
+      <p class="e t" data-s="3">(<i>x</i> &minus; 1)<sup>3</sup>: <span class="fr"><span>1</span><span>6</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>1</span><span>3</span></span>;&nbsp; (<i>x</i> &minus; 1)<sup>4</sup>: <span class="fr"><span>1</span><span>24</span></span> + <span class="fr"><span>1</span><span>12</span></span> = <span class="fr"><span>1</span><span>8</span></span></p>
+      <p class="e" data-s="4"><span class="bx"><i>y</i> = 1 + (<i>x</i> &minus; 1) + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>2</sup></span><span>2</span></span> + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>3</sup></span><span>3</span></span> + <span class="fr"><span>(<i>x</i> &minus; 1)<sup>4</sup></span><span>8</span></span> + &hellip;</span></p>
+    </div>
+    <div>
+      <p class="l" data-s="5">Around 0, the Airy recurrence had a gap of 3. Around 1, it has two terms on the right.</p>
+      <p class="l" data-s="6">The center changes the recurrence and the coefficients, not the solution.</p>
+      <p class="a" data-s="7">&#8627; your turn.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="17">
+  <p class="h" data-s="0">Your turn &mdash; three short problems</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">1.</span>&nbsp; <i>y</i>&#8243; &minus; <i>xy</i>&#8242; &minus; 2<i>y</i> = 0: the recurrence, <i>a</i><sub>2</sub>, <i>a</i><sub>3</sub>, <i>a</i><sub>4</sub>.</p>
+      <p class="e t" data-s="2"><span class="g">2.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 6<i>y</i> = 0: the polynomial solution with <i>y</i>(0) = 0, <i>y</i>&#8242;(0) = 1.</p>
+      <p class="e t" data-s="3"><span class="g">3.</span>&nbsp; Rewrite <i>xy</i>&#8243; + <i>y</i> = 0 with <i>t</i> = <i>x</i> &minus; 1.</p>
+      <p class="e" data-s="3"><span class="bx">6 minutes. Do 1 first.</span></p>
+      <p class="l" data-s="3"><span class="g">Bonus:</span> number 1: a formula for <i>a</i><sub>2<i>k</i></sub>.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="4"><span class="g">1.</span>&nbsp; <span class="v"><i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i></sub></span><span><i>n</i> + 1</span></span></span>:&nbsp; <span class="v"><i>a</i><sub>2</sub> = <i>a</i><sub>0</sub>, <i>a</i><sub>3</sub> = <span class="fr"><span><i>a</i><sub>1</sub></span><span>2</span></span>, <i>a</i><sub>4</sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>3</span></span></span></p>
+      <p class="e t" data-s="5"><span class="g">2.</span>&nbsp; <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span>2(<i>n</i> &minus; 3)<i>a</i><sub><i>n</i></sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>:&nbsp; <span class="v"><i>y</i> = <i>x</i> &minus; <span class="fr"><span>2</span><span>3</span></span><i>x</i><sup>3</sup></span></p>
+      <p class="e t" data-s="6"><span class="g">3.</span>&nbsp; <span class="v">(1 + <i>t</i>)<i>y</i>&#8243; + <i>y</i> = 0</span></p>
+      <p class="e t" data-s="7"><span class="g">bonus.</span>&nbsp; <span class="v"><i>a</i><sub>2<i>k</i></sub> = <span class="fr"><span><i>a</i><sub>0</sub></span><span>1&middot;3&middot;5&#8943;(2<i>k</i> &minus; 1)</span></span></span></p>
+      <p class="a" data-s="8">&#8627; number 2: &lambda; = 3, so the odd family stops after <i>x</i><sup>3</sup>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="18">
+  <p class="h" data-s="0">True or false?</p>
+  <div class="two">
+    <div>
+      <p class="e t" data-s="1"><span class="g">a.</span>&nbsp; If <i>a</i><sub><i>n</i>+2</sub> is given by <i>a</i><sub><i>n</i></sub>, then <i>a</i><sub>0</sub> and <i>a</i><sub>1</sub> give every coefficient.</p>
+      <p class="e t" data-s="1"><span class="g">b.</span>&nbsp; For Airy, <i>a</i><sub><i>n</i>+2</sub> = <span class="fr"><span><i>a</i><sub><i>n</i>&minus;1</sub></span><span>(<i>n</i> + 2)(<i>n</i> + 1)</span></span>, so <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub> are all free.</p>
+      <p class="e t" data-s="1"><span class="g">c.</span>&nbsp; <b>e</b><sup><i>x</i><sup>2</sup>/2</sup> solves <i>y</i>&#8243; &minus; <i>xy</i>&#8242; &minus; <i>y</i> = 0.</p>
+      <p class="e t" data-s="1"><span class="g">d.</span>&nbsp; <i>y</i>&#8243; &minus; 2<i>xy</i>&#8242; + 4<i>y</i> = 0 has a polynomial solution.</p>
+      <p class="e t" data-s="1"><span class="g">e.</span>&nbsp; Around <i>x</i><sub>0</sub> = 1 we write the series in powers of <i>x</i>.</p>
+    </div>
+    <div>
+      <p class="e t" data-s="2"><span class="g">a.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d">even from <i>a</i><sub>0</sub>, odd from <i>a</i><sub>1</sub></span></p>
+      <p class="e t" data-s="3"><span class="g">b.</span>&nbsp; <span class="n">False</span>&nbsp; <span class="d">the constant term forces <i>a</i><sub>2</sub> = 0</span></p>
+      <p class="e t" data-s="4"><span class="g">c.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d">Example 1</span></p>
+      <p class="e t" data-s="5"><span class="g">d.</span>&nbsp; <span class="v">True</span>&nbsp; <span class="d">1 &minus; 2<i>x</i><sup>2</sup></span></p>
+      <p class="e t" data-s="6"><span class="g">e.</span>&nbsp; <span class="n">False</span>&nbsp; <span class="d">powers of <i>x</i> &minus; 1</span></p>
+      <p class="a" data-s="7">&#8627; the summary card is next.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="19">
+  <p class="h" data-s="0">Summary card</p>
+  <div class="two">
+    <div>
+      <p class="lb" data-s="1">Reading a recurrence</p>
+      <p class="e t" data-s="1">gap 2: an even family and an odd family</p>
+      <p class="e t" data-s="2">free: <i>a</i><sub>0</sub> = <i>y</i>(<i>x</i><sub>0</sub>), <i>a</i><sub>1</sub> = <i>y</i>&#8242;(<i>x</i><sub>0</sub>)</p>
+      <p class="e t" data-s="3">forced: the terms split off at the start</p>
+      <p class="e t" data-s="4">a factor like <i>n</i> &minus; 2 can stop a family: a polynomial</p>
+    </div>
+    <div>
+      <p class="lb" data-s="5">Finding the coefficients</p>
+      <p class="e t" data-s="5">write three terms, then look at the product</p>
+      <p class="e t" data-s="6">2&middot;4&#8943;(2<i>k</i>) = 2<sup><i>k</i></sup><i>k</i>!</p>
+      <p class="e t" data-s="7">two terms on the right: compute one by one</p>
+      <p class="e" data-s="8"><span class="bx">around <i>x</i><sub>0</sub>: <i>t</i> = <i>x</i> &minus; <i>x</i><sub>0</sub>, powers of (<i>x</i> &minus; <i>x</i><sub>0</sub>)</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="pg" data-n="20">
+  <p class="h" data-s="0">Next</p>
+  <div class="two">
+    <div>
+      <p class="l" data-s="1"><span class="g">HW9</span> (&sect;6.6) is due <span class="v">tonight</span>, 11:59 pm.</p>
+      <p class="l" data-s="2"><span class="g">Wed Dec 2</span>: &sect;5.3 &mdash; how far a series solution converges, and coefficients from the equation itself.</p>
+    </div>
+    <div>
+      <p class="lb" data-s="3">Before Wednesday</p>
+      <p class="l" data-s="3">Read &sect;5.2. Redo Examples 2 and 4 on paper.</p>
+      <p class="e" data-s="4"><span class="bx">Questions: office hours, the Carmen discussion board, or email.</span></p>
+    </div>
+  </div>
+</div>
+
+<canvas id="ink"></canvas>
+<canvas id="wet"></canvas>
+<div id="edge"></div>
+
+<div id="hint">
+  <b>Math 2255 &mdash; Lecture 1</b><br><br>
+  <kbd>&#9654;</kbd> buttons (top right and bottom), or arrow keys<br>
+  <kbd>&#9664;</kbd> goes back<br>
+  <kbd>1</kbd>&ndash;<kbd>5</kbd> pen colour &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>C</kbd> clear ink<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>T</kbd> hide toolbar &nbsp; <kbd>G</kbd> writing zones<br>
+  <kbd>R</kbd> reset timer&nbsp;&nbsp;&nbsp;<kbd>D</kbd> dark / light<br><br><span style="color:var(--dm)">Pages turn with the arrow buttons only,<br>so nothing you touch by accident moves the board.<br><br>The toolbar hides itself after a few seconds.<br>Tap the very bottom edge to bring it back.</span><br><br>
+  <span style="color:var(--dm)">Only the Apple Pencil draws.<br>
+  Your palm and fingers leave no marks.<br><br>Tap anywhere to begin.</span>
+</div>
+
+<div id="bar">
+  <span class="pen sel" data-i="0" style="background:#F0EFE8"></span>
+  <span class="pen" data-i="1" style="background:#E3E34B"></span>
+  <span class="pen" data-i="2" style="background:#45CFC2"></span>
+  <span class="pen" data-i="3" style="background:#E85CD2"></span>
+  <span class="pen" data-i="4" style="background:#F09A42"></span>
+  <button class="btn" id="th">Pen M</button>
+  <button class="btn" id="hd">HD</button>
+  <button class="btn" id="er">Erase</button>
+  <button class="btn" id="cl">Clear</button>
+  <span class="sp"></span>
+  <button class="btn nav" id="prev">&#9664;</button>
+  <span id="pos">1 / 20</span>
+  <button class="btn nav" id="next">&#9654;</button>
+  <span class="sp"></span>
+  <span id="clk">00:00</span>
+  <button class="btn" id="tm">Light</button>
+  <button class="btn" id="fs">Full</button>
+  <button class="btn" id="hp">?</button>
+</div>
+</div>
+
+<script>
+(function(){
+var pgs=[].slice.call(document.querySelectorAll('.pg'));
+var maxStep=pgs.map(function(p){
+  var m=0;[].forEach.call(p.querySelectorAll('[data-s]'),function(e){
+    m=Math.max(m,+e.getAttribute('data-s'));});return m;});
+var P=0,S=0;
+var cv=document.getElementById('ink');
+var cx=cv.getContext('2d',{desynchronized:true,alpha:true})||cv.getContext('2d');
+var strokes=pgs.map(function(){return [];});
+var DPRCAP=1.5;
+var PAL={dark: ['#F0EFE8','#E3E34B','#45CFC2','#E85CD2','#F09A42'],
+          light:['#16181B','#8F6A05','#0E7A70','#A0198A','#B4530A']};
+var theme='dark', ci=0, wid=4.2, erase=false, drawing=false, cur=null;
+function inks(){return PAL[theme];}
+var WIDS=[3.0,4.2,6.0],wi=1;
+
+function fit(){
+  var r=Math.min(window.devicePixelRatio||1,DPRCAP);
+  cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r);
+  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  wet.width=cv.width;wet.height=cv.height;
+  wet.style.width=innerWidth+'px';wet.style.height=innerHeight+'px';
+  wx.setTransform(r,0,0,r,0,0);wetBox=null;
+  cx.setTransform(r,0,0,r,0,0);syncRect();redraw();
+}
+function setStyle(st){
+  cx.lineCap='round';cx.lineJoin='round';
+  cx.strokeStyle=inks()[st.ci];cx.lineWidth=st.w;
+  cx.globalCompositeOperation=st.e?'destination-out':'source-over';
+}
+function strokePath(st){
+  if(st.pts.length<2)return;
+  setStyle(st);
+  cx.beginPath();cx.moveTo(st.pts[0].x,st.pts[0].y);
+  for(var i=1;i<st.pts.length;i++){
+    var a=st.pts[i-1],b=st.pts[i];
+    cx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);
+  }
+  cx.stroke();
+}
+// full repaint only on page change / clear / resize -- never while drawing
+function redraw(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  strokes[P].forEach(strokePath);
+  cx.globalCompositeOperation='source-over';
+}
+function show(){
+  pgs.forEach(function(p,i){p.classList.toggle('on',i===P);});
+  [].forEach.call(pgs[P].querySelectorAll('[data-s]'),function(e){
+    var from=+e.getAttribute('data-s');
+    var u=e.getAttribute('data-until');
+    var until=(u===null||u==='')?1e9:+u;
+    var live=(S>=from && S<=until);
+    e.classList.toggle('vis', live);
+    if(u!==null&&u!=='') e.classList.toggle('gone', S>until);});
+  var pt=(P+1)+' / '+pgs.length;
+  document.getElementById('pos').textContent=pt;
+  var p2=document.getElementById('pos2'); if(p2)p2.textContent=pt;
+  redraw();
+}
+function next(){ if(S<maxStep[P]){S++;} else if(P<pgs.length-1){P++;S=0;} show(); }
+function prev(){ if(S>0){S--;} else if(P>0){P--;S=maxStep[P];} show(); }
+function pgUp(){ if(P>0){P--;S=maxStep[P];show();} }
+function pgDn(){ if(P<pgs.length-1){P++;S=maxStep[P];show();} }
+
+// ---- pencil drawing ----
+var RC={left:0,top:0};
+function syncRect(){RC=cv.getBoundingClientRect();}
+function xy(e){return {x:e.clientX-RC.left,y:e.clientY-RC.top};}
+function isPen(e){
+  if(e.pointerType==='pen')return true;
+  if(e.pointerType==='touch'&&(e.width||99)<=12&&(e.height||99)<=12)return true;
+  return false;
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!isPen(e))return;
+  e.preventDefault();drawing=true;syncRect();
+  var p=xy(e),w=erase?26:wid*(0.55+0.9*(e.pressure||0.5));
+  cur={ci:ci,w:w,e:erase,pts:[p]};strokes[P].push(cur);
+  setStyle(cur);
+  cx.beginPath();cx.arc(p.x,p.y,Math.max(w,1)/2,0,6.2832);
+  cx.fillStyle=inks()[cur.ci];cx.fill();
+  cx.globalCompositeOperation='source-over';
+},{passive:false});
+var pend=[],rafId=0,MINSTEP=1.7;
+var wet=document.getElementById('wet');
+var wx=wet.getContext('2d',{desynchronized:true})||wet.getContext('2d');
+var wetBox=null;
+function clearWet(){
+  if(!wetBox)return;
+  wx.clearRect(wetBox[0]-4,wetBox[1]-4,wetBox[2]-wetBox[0]+8,wetBox[3]-wetBox[1]+8);
+  wetBox=null;
+}
+function drawPredicted(e){
+  clearWet();
+  if(!cur||!e.getPredictedEvents)return;
+  var pr=e.getPredictedEvents(); if(!pr.length)return;
+  var a=cur.pts[cur.pts.length-1];
+  var x0=a.x,y0=a.y,x1=a.x,y1=a.y;
+  wx.lineCap='round';wx.lineJoin='round';
+  wx.strokeStyle=cur.c;wx.lineWidth=cur.w;
+  wx.globalCompositeOperation=cur.e?'destination-out':'source-over';
+  wx.beginPath();wx.moveTo(a.x,a.y);
+  for(var i=0;i<pr.length;i++){
+    var p=xy(pr[i]); wx.lineTo(p.x,p.y);
+    if(p.x<x0)x0=p.x; if(p.y<y0)y0=p.y;
+    if(p.x>x1)x1=p.x; if(p.y>y1)y1=p.y;
+  }
+  wx.stroke();
+  wetBox=[x0-cur.w,y0-cur.w,x1+cur.w,y1+cur.w];
+}
+function flush(){
+  rafId=0;
+  clearWet();
+  if(!cur||!pend.length)return;
+  setStyle(cur);
+  cx.beginPath();
+  var a=cur.pts[cur.pts.length-1];
+  cx.moveTo(a.x,a.y);
+  for(var i=0;i<pend.length;i++){ cx.lineTo(pend[i].x,pend[i].y); cur.pts.push(pend[i]); }
+  cx.stroke();
+  cx.globalCompositeOperation='source-over';
+  pend.length=0;
+}
+cv.addEventListener('pointermove',function(e){
+  if(!drawing||!isPen(e))return;
+  e.preventDefault();
+  var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  var last=pend.length?pend[pend.length-1]:cur.pts[cur.pts.length-1];
+  for(var i=0;i<evs.length;i++){
+    var p=xy(evs[i]);
+    var dx=p.x-last.x, dy=p.y-last.y;
+    if(dx*dx+dy*dy < MINSTEP) continue;
+    pend.push(p); last=p;
+  }
+  if(pend.length && !rafId) rafId=requestAnimationFrame(flush);
+  drawPredicted(e);
+},{passive:false});
+function end(e){ if(e.pointerType&&!isPen(e))return;
+  if(rafId){cancelAnimationFrame(rafId);rafId=0;} flush();
+  clearWet(); drawing=false;cur=null;pend.length=0; }
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+
+// ---- buttons only. no tap-to-advance, no swipe. ----
+cv.addEventListener('pointerup',function(e){
+  if(isPen(e))return;
+  startClk();
+  var h=document.getElementById('hint');
+  if(!h.classList.contains('hide')) h.classList.add('hide');
+  showChrome();
+});
+
+function bindNav(id,fn){
+  var el=document.getElementById(id); if(!el)return;
+  var go=function(e){ e.preventDefault(); e.stopPropagation(); fn(); startClk(); };
+  el.addEventListener('click',go);
+  el.addEventListener('touchend',go,{passive:false});
+}
+bindNav('prev',prev); bindNav('next',next);
+bindNav('prev2',prev); bindNav('next2',next);
+
+
+// ---- toolbar ----
+[].forEach.call(document.querySelectorAll('.pen'),function(b){
+  b.onclick=function(){
+    [].forEach.call(document.querySelectorAll('.pen'),function(x){x.classList.remove('sel');});
+    b.classList.add('sel');ci=+b.getAttribute('data-i');erase=false;
+    document.getElementById('er').style.borderColor='var(--bbd)';
+  };
+});
+document.getElementById('th').onclick=function(){
+  wi=(wi+1)%3; wid=WIDS[wi];
+  this.textContent='Pen '+['S','M','L'][wi];
+};
+document.getElementById('hd').onclick=function(){
+  DPRCAP=(DPRCAP===1.5)?1:1.5;
+  this.textContent=(DPRCAP===1.5)?'HD':'Fast';
+  fit();
+};
+document.getElementById('er').onclick=function(){
+  erase=!erase;this.style.borderColor=erase?'var(--o)':'var(--bbd)';};
+document.getElementById('cl').onclick=function(){strokes[P]=[];redraw();};
+document.getElementById('hp').onclick=function(){
+  document.getElementById('hint').classList.toggle('hide');};
+function isStandalone(){
+  return window.navigator.standalone===true ||
+         (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+}
+function setTheme(t){
+  theme=t;
+  document.body.classList.toggle('light', t==='light');
+  document.getElementById('tm').textContent = (t==='dark')?'Light':'Dark';
+  var sw=document.querySelectorAll('.pen');
+  for(var i=0;i<sw.length;i++) sw[i].style.background=PAL[t][i];
+  var tc=document.querySelector('meta[name="theme-color"]');
+  if(tc)tc.setAttribute('content', t==='light'?'#F2F0EA':'#0D0F10');
+  try{localStorage.setItem('m2255theme',t);}catch(e){}
+  redraw();
+}
+document.getElementById('tm').onclick=function(){ setTheme(theme==='dark'?'light':'dark'); };
+document.getElementById('fs').onclick=function(){
+  var d=document.documentElement;
+  var req=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+    return;
+  }
+  if(req){ try{ req.call(d); return; }catch(err){} }
+  if(isStandalone()){ alert('Already running full screen.'); return; }
+  alert('For true full screen on iPad:\n\n'+
+        '1. Tap the Share button in Safari\n'+
+        '2. Choose "Add to Home Screen"\n'+
+        '3. Launch it from the home-screen icon\n\n'+
+        'It then opens with no address bar and no toolbars.');
+};
+if(isStandalone()){ document.getElementById('fs').textContent='FS'; }
+
+// ---- clock ----
+var t0=null,tick=null;
+function fmt(s){var m=Math.floor(s/60);return (m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+function startClk(){
+  if(tick)return;t0=Date.now();
+  tick=setInterval(function(){
+    var s=Math.floor((Date.now()-t0)/1000);
+    var el=document.getElementById('clk');
+    el.textContent=fmt(s);el.classList.toggle('over',s>55*60);
+  },1000);
+}
+
+// ---- keys ----
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+  else if(k==='ArrowDown'){e.preventDefault();pgDn();}
+  else if(k==='ArrowUp'){e.preventDefault();pgUp();}
+  else if(k>='1'&&k<='5'){document.querySelectorAll('.pen')[+k-1].click();}
+  else if(k==='e'||k==='E'){document.getElementById('er').click();}
+  else if(k==='c'||k==='C'){document.getElementById('cl').click();}
+  else if(k==='f'||k==='F'){document.getElementById('fs').click();}
+  else if(k==='t'||k==='T'){document.getElementById('bar').classList.toggle('hide');document.getElementById('topnav').classList.toggle('hide');}
+  else if(k==='g'||k==='G'){document.body.classList.toggle('guides');}
+  else if(k==='d'||k==='D'){document.getElementById('tm').click();}
+  else if(k==='r'||k==='R'){t0=Date.now();}
+  else if(k==='?'||k==='h'){document.getElementById('hp').click();}
+  if(k!=='?'&&k!=='h')startClk();
+});
+document.getElementById('hint').addEventListener('click',function(){
+  this.classList.add('hide');startClk();});
+
+// ---- auto-hiding chrome ----
+var chromeT=null;
+function showChrome(){
+  document.getElementById('bar').classList.remove('hide');
+  document.getElementById('topnav').classList.remove('hide');
+  clearTimeout(chromeT);
+  chromeT=setTimeout(hideChrome,3500);
+}
+function hideChrome(){
+  document.getElementById('bar').classList.add('hide');
+  document.getElementById('topnav').classList.add('hide');
+}
+document.getElementById('edge').addEventListener('pointerdown',function(e){
+  e.stopPropagation(); showChrome();
+});
+document.getElementById('bar').addEventListener('pointerdown',showChrome);
+document.getElementById('topnav').addEventListener('pointerdown',showChrome);
+showChrome();
+
+addEventListener('resize',function(){fit();syncRect();});
+addEventListener('orientationchange',function(){setTimeout(function(){fit();syncRect();},250);});
+addEventListener('scroll',syncRect,true);
+try{var sv=localStorage.getItem('m2255theme');}catch(e){}
+setTheme(sv==='light'?'light':'dark');
+fit();show();
+})();
+</script>
+
+</body>
+</html>
